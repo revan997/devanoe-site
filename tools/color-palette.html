@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Palette Generator — Free | Devanoe</title><meta name="description" content="Generate harmonious color palettes, click to copy HEX codes."><link rel="canonical" href="https://devanoe.com.cfd/tools/color-palette.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236D28D9'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>D</text></svg>">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTVKSVS3K0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TTVKSVS3K0');</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>:root{--ink:#0B1020;--slate:#475069;--muted:#7A8199;--line:#E6E8F0;--bg:#F7F8FC;--violet:#6D28D9;--blue:#2563EB;--grad:linear-gradient(92deg,var(--violet),var(--blue))}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px}.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.logo span{display:inline-flex;width:34px;height:34px;border-radius:9px;background:var(--grad);color:#fff;align-items:center;justify-content:center;margin-right:8px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}h1{font-size:clamp(28px,4vw,40px);line-height:1.15}.lead{color:var(--slate);margin:12px 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 8px 24px -12px rgba(11,16,32,.14)}
+label{font-weight:600;font-size:14px;display:block;margin:14px 0 6px}textarea,input[type=text],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 15px Inter,sans-serif;outline:0}textarea:focus,input:focus{border-color:var(--violet)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:11px 20px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;margin:6px 6px 0 0}
+.btn-p{background:var(--grad);color:#fff;border:0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.out{background:#0B1020;color:#E2E8F0;border-radius:12px;padding:16px;font-family:ui-monospace,monospace;font-size:13.5px;white-space:pre-wrap;word-break:break-all;margin-top:16px;min-height:52px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}.stat b{font-size:24px;display:block}.stat span{font-size:13px;color:var(--muted)}
+input[type=range]{width:100%}.check{display:flex;gap:8px;align-items:center;font-weight:500}.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:16px}.sw{border-radius:14px;height:110px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+footer{text-align:center;color:var(--muted);padding:26px;font-size:14px}a{color:var(--blue)}</style></head>
+<body><header><a class="logo" href="/"><span>D</span>Devanoe</a> &nbsp;<a href="/#tools">← All free tools</a></header>
+<main><h1>Color Palette Generator</h1><p class="lead">Press generate for a fresh harmonious palette. Click any color to copy its HEX code.</p>
+<div class="card"><button class="btn btn-p" id="gen">Generate palette</button><div class="swatches" id="sw"></div>
+<div class="out" id="css"></div></div></main><footer>© 2026 Devanoe · Free tool, runs in your browser · <a href="/#tools">More tools</a></footer>
+<script>function hsl(h,s,l){return 'hsl('+h+','+s+'%,'+l+'%)'}
+function hex(h,s,l){s/=100;l/=100;var k=function(n){return (n+h/30)%12};var a=s*Math.min(l,1-l);
+var f=function(n){return Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))))).toString(16).padStart(2,'0')};
+return ('#'+f(0)+f(8)+f(4)).toUpperCase()}
+function gen(){var base=Math.floor(Math.random()*360),offs=[0,30,60,180,210],sw=document.getElementById('sw');sw.innerHTML='';var cols=[];
+offs.forEach(function(o,i){var h=(base+o)%360,s=65+((i*13)%25),l=38+((i*11)%28),hx=hex(h,s,l);cols.push(hx);
+var d=document.createElement('div');d.className='sw';d.style.background=hsl(h,s,l);d.textContent=hx;d.title='Click to copy';
+d.onclick=function(){navigator.clipboard.writeText(hx);d.textContent='Copied ✓';setTimeout(function(){d.textContent=hx},1200)};sw.appendChild(d)});
+document.getElementById('css').textContent=':root{\n'+cols.map(function(c,i){return '  --color-'+(i+1)+': '+c+';'}).join('\n')+'\n}'}
+document.getElementById('gen').onclick=gen;gen();</script></body></html>
