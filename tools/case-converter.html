@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Converter — Free Online | Devanoe</title><meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, sentence case, camelCase and more."><link rel="canonical" href="https://devanoe.com.cfd/tools/case-converter.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236D28D9'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>D</text></svg>">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTVKSVS3K0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TTVKSVS3K0');</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>:root{--ink:#0B1020;--slate:#475069;--muted:#7A8199;--line:#E6E8F0;--bg:#F7F8FC;--violet:#6D28D9;--blue:#2563EB;--grad:linear-gradient(92deg,var(--violet),var(--blue))}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px}.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.logo span{display:inline-flex;width:34px;height:34px;border-radius:9px;background:var(--grad);color:#fff;align-items:center;justify-content:center;margin-right:8px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}h1{font-size:clamp(28px,4vw,40px);line-height:1.15}.lead{color:var(--slate);margin:12px 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 8px 24px -12px rgba(11,16,32,.14)}
+label{font-weight:600;font-size:14px;display:block;margin:14px 0 6px}textarea,input[type=text],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 15px Inter,sans-serif;outline:0}textarea:focus,input:focus{border-color:var(--violet)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:11px 20px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;margin:6px 6px 0 0}
+.btn-p{background:var(--grad);color:#fff;border:0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.out{background:#0B1020;color:#E2E8F0;border-radius:12px;padding:16px;font-family:ui-monospace,monospace;font-size:13.5px;white-space:pre-wrap;word-break:break-all;margin-top:16px;min-height:52px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}.stat b{font-size:24px;display:block}.stat span{font-size:13px;color:var(--muted)}
+input[type=range]{width:100%}.check{display:flex;gap:8px;align-items:center;font-weight:500}.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:16px}.sw{border-radius:14px;height:110px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+footer{text-align:center;color:var(--muted);padding:26px;font-size:14px}a{color:var(--blue)}</style></head>
+<body><header><a class="logo" href="/"><span>D</span>Devanoe</a> &nbsp;<a href="/#tools">← All free tools</a></header>
+<main><h1>Case Converter</h1><p class="lead">Paste text and convert its case instantly.</p>
+<div class="card"><textarea id="t" rows="7" placeholder="Type or paste text here…"></textarea>
+<div class="row" id="btns"></div><div class="out" id="out">Result appears here…</div>
+<button class="btn" id="copy">Copy result</button></div></main><footer>© 2026 Devanoe · Free tool, runs in your browser · <a href="/#tools">More tools</a></footer>
+<script>var t=document.getElementById('t'),out=document.getElementById('out');
+var modes={'UPPERCASE':function(s){return s.toUpperCase()},'lowercase':function(s){return s.toLowerCase()},
+'Title Case':function(s){return s.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase()})},
+'Sentence case':function(s){return s.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,function(c){return c.toUpperCase()})},
+'camelCase':function(s){return s.toLowerCase().replace(/[^a-z0-9]+(.)/g,function(m,c){return c.toUpperCase()})},
+'PascalCase':function(s){return s.toLowerCase().replace(/(^|[^a-z0-9]+)(.)/g,function(m,p,c){return c.toUpperCase()})},
+'snake_case':function(s){return s.trim().toLowerCase().replace(/[^a-z0-9]+/g,'_')},
+'kebab-case':function(s){return s.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-')}};
+Object.keys(modes).forEach(function(k){var b=document.createElement('button');b.className='btn';b.textContent=k;
+b.onclick=function(){out.textContent=modes[k](t.value)};document.getElementById('btns').appendChild(b)});
+document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(out.textContent);this.textContent='Copied ✓';var b=this;setTimeout(function(){b.textContent='Copy result'},1500)};</script></body></html>
