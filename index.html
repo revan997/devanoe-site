@@ -120,6 +120,11 @@
         <span><div class="t">TikTok</div><div class="s">@dewiariany</div></span>
         <span class="arrow">→</span>
       </a>
+      <a class="link" href="#" onclick="mailMe(event)">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.3.3L12 11l7.7-5.7H4.3zM20 7.2l-8 5.9-8-5.9V19h16V7.2z"/></svg></span>
+        <span><div class="t">Email me</div><div class="s">For collabs &amp; creator offers</div></span>
+        <span class="arrow">→</span>
+      </a>
     </div>
   </section>
 
@@ -166,6 +171,11 @@
 
 </div>
 <script>
+function mailMe(e){
+  e.preventDefault();
+  var u='vano'+'.hunter26', d='gmail'+'.com';
+  window.location.href='mailto:'+u+'@'+d;
+}
 function copyAddr(id,btn){
   const t=document.getElementById(id).textContent.trim();
   navigator.clipboard.writeText(t).then(()=>{
