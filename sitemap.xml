@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://devanoe.com.cfd/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://devanoe.com.cfd/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://devanoe.com.cfd/tools/image-compressor.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://devanoe.com.cfd/tools/qr-generator.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://devanoe.com.cfd/tools/password-generator.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://devanoe.com.cfd/tools/word-counter.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://devanoe.com.cfd/tools/json-formatter.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://devanoe.com.cfd/tools/color-palette.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://devanoe.com.cfd/tools/case-converter.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://devanoe.com.cfd/tools/hash-generator.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>
