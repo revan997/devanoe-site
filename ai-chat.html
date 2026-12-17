@@ -4,6 +4,7 @@
 <script>(function(s){s.dataset.zone='12510957',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F0F10">
 <title>Free AI Chat — DeepSeek V4.1 Flash, No Sign-Up | Devanoe</title>
 <meta name="description" content="Chat free with DeepSeek V4.1 Flash AI — no sign-up, no account. Ask questions, write, translate and brainstorm in English or Indonesian. Chat AI gratis tanpa daftar.">
 <link rel="canonical" href="https://devanoe.com.cfd/ai-chat.html">
@@ -251,6 +252,68 @@ table.kurs tr:hover td{background:#FCFCFE}
   .mode-bar{padding:12px 14px 0}.attach-bar{margin:12px 14px 0}
   .msg-wrap{max-width:96%}
 }
+
+/* ===== Dark theme (ChatGPT/Claude style) ===== */
+:root{--ink:#ECECEC;--slate:#C4C4C4;--muted:#A3A3A3;--line:#2E2E2E;--bg:#0F0F10;--surface:#1C1C1E;
+--violet:#A78BFA;--blue:#7DD3FC;--green:#34D399;--amber:#FBBF24;
+--grad:linear-gradient(92deg,#A78BFA,#7DD3FC);--shadow:none;--shadow-lg:0 24px 48px -24px rgba(0,0,0,.7)}
+body{background:var(--bg);color:var(--ink)}
+header{background:rgba(15,15,16,.88);border-bottom:1px solid var(--line)}
+.logo-mark{background:#ECECEC;color:#0F0F10}
+.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--ink);background:#262628}
+.burger{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.mobile-menu{background:#171718;border-top:1px solid var(--line)}
+.mobile-menu a{border-bottom:1px solid #262628;color:var(--ink)}
+.btn-primary{background:#ECECEC;color:#0F0F10;box-shadow:none}
+.btn-primary:hover{background:#fff}
+.btn-ghost{background:transparent;border-color:#3A3A3C;color:var(--ink)}
+.btn-ghost:hover{border-color:#555}
+.badge{background:#262628;color:var(--slate)}
+.badge-green{background:#12352A;color:#6EE7B7}
+.crumbs{color:var(--muted)}.crumbs a:hover{color:var(--violet)}
+.tool-hero p{color:var(--slate)}
+.panel{background:#171718;border-color:var(--line);box-shadow:none}
+.counter{color:var(--ink);background:#262628;border-color:#3A3A3C}
+.history-panel{background:#141415;border-right:1px solid var(--line)}
+.history-open{color:var(--slate)}.history-open:hover{background:#262628}
+.history-item.active .history-open{background:#2A2440;color:#C4B5FD;border-color:#4C3D99}
+.history-del:hover{color:#FCA5A5;background:#3A1D1D}
+.chat-log{background:#171718}
+.chips,.mode-bar{background:#171718}
+.msg.ai .avatar{background:#ECECEC;color:#0F0F10}
+.msg.user .avatar{background:#333;color:var(--ink)}
+.msg.ai .bubble{background:transparent;border:0;color:var(--ink)}
+.msg.user .bubble{background:#2F2F31;color:var(--ink)}
+.msg.error .bubble{background:#2A1717;border:1px solid #5B2A2A;color:#FCA5A5}
+.typing i{background:#8E8E8E}
+.chip-prompt{background:transparent;border-color:#333;color:var(--slate)}
+.chip-prompt:hover{border-color:#555;color:var(--ink)}
+.mode-btn{background:transparent;border-color:#333;color:var(--slate)}
+.mode-btn:hover{color:var(--ink);border-color:#555}
+.mode-btn.active{background:#ECECEC;color:#0F0F10;border-color:transparent}
+.attach-bar{border-color:#4C3D99;background:#221C3D;color:var(--ink)}
+.chat-form{background:#171718;border-top:1px solid var(--line)}
+.chat-form textarea{background:#242426;border-color:#333;color:var(--ink)}
+.chat-form textarea::placeholder{color:#8E8E8E}
+.chat-form textarea:focus{outline:2px solid #4C3D99;border-color:#A78BFA}
+.chat-meta{background:#171718;color:var(--muted)}
+.icon-btn{background:transparent;border-color:#333;color:var(--slate)}
+.icon-btn:hover{border-color:#555;color:var(--ink)}
+.act-btn{background:transparent;border-color:#333;color:var(--muted)}
+.act-btn:hover{color:var(--ink);border-color:#555}
+.bubble code{background:rgba(167,139,250,.18);color:#DDD6FE}
+.msg.user .bubble code{background:rgba(255,255,255,.14);color:var(--ink)}
+.bubble pre{background:#0A0A0B;border:1px solid #2E2E2E;color:#E6E8F0}
+.privacy{background:#12241D;border:1px solid #1F4D3A;color:#A7F3D0}
+.step,.faq-item,.card{background:var(--surface);border-color:var(--line);box-shadow:none}
+.card:hover{transform:none;border-color:#454545;background:#222224}
+.step p,.faq-a,.card p{color:var(--muted)}
+.faq-q{color:var(--ink)}
+.section-head .eyebrow{color:var(--violet)}
+.tint-blue,.tint-green,.tint-amber,.tint-cyan,.tint-violet,.tint-rose{background:#262628;color:var(--slate)}
+.ad-slot{border-color:#333;background:#171718;color:var(--muted)}
+footer{background:#0A0A0B;color:var(--muted);border-top:1px solid var(--line)}
+footer p,footer ul{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -258,24 +321,18 @@ table.kurs tr:hover td{background:#FCFCFE}
   <div class="container nav">
     <a class="logo" href="index.html"><span class="logo-mark">D</span>Devanoe</a>
     <nav class="nav-links" aria-label="Main">
-      <a href="index.html#tools">Free Tools</a>
-      <a href="index.html#ai-tools">AI Tools</a>
-      <a href="index.html#blog">Blog</a>
-      <a href="index.html#pricing">Pricing</a>
+      <a href="ai-chat.html">AI Chat</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="blog.html">Blog</a>
     </nav>
-    <div class="nav-actions">
-      <a class="btn btn-ghost btn-sm" href="index.html#pricing">Log in</a>
-      <a class="btn btn-primary btn-sm" href="index.html#pricing">Get started free</a>
-    </div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-    <a href="index.html#tools">Free Tools</a>
-    <a href="index.html#ai-tools">AI Tools</a>
-    <a href="index.html#blog">Blog</a>
-    <a href="index.html#pricing">Pricing</a>
+    <a href="ai-chat.html">AI Chat</a>
+    <a href="index.html#tools">Tools</a>
+    <a href="blog.html">Blog</a>
   </nav>
 </header>
 
@@ -324,6 +381,7 @@ table.kurs tr:hover td{background:#FCFCFE}
       <button class="mode-btn" type="button" data-mode="translate">🌐 Terjemah</button>
       <button class="mode-btn" type="button" data-mode="code">💻 Kode</button>
       <button class="mode-btn" type="button" data-mode="ideas">💡 Ide</button>
+      <button class="mode-btn" type="button" data-mode="agent">🤖 Agent</button>
     </div>
     <div class="attach-bar" id="attachBar"><span>📎</span><span id="attachName"></span><span class="spacer"></span><button class="act-btn" id="attachRemove" type="button">Remove</button></div>
 
@@ -467,7 +525,8 @@ var MODES={
   summarize:{placeholder:'Paste text to summarize… / Tempel teks untuk diringkas…',system:'You summarize text. Give a short summary plus the key points as a bullet list, in the same language as the input text.'},
   translate:{placeholder:'Text to translate ID ↔ EN… / Teks untuk diterjemahkan…',system:'You are a translator between Indonesian and English. If the input is Indonesian, translate to English; if English, translate to Indonesian. Output only the translation unless asked otherwise.'},
   code:{placeholder:'Describe the code you need… / Jelaskan kode yang dibutuhkan…',system:'You are a coding assistant. Provide correct, simple code in fenced code blocks with a brief explanation. Mention the language used.'},
-  ideas:{placeholder:'Brainstorm ideas about… / Cari ide tentang…',system:'You are a brainstorming partner. Give a varied list of practical, specific ideas, in the same language as the user.'}
+  ideas:{placeholder:'Brainstorm ideas about… / Cari ide tentang…',system:'You are a brainstorming partner. Give a varied list of practical, specific ideas, in the same language as the user.'},
+  agent:{placeholder:'Give the agent a task… / Beri tugas untuk agent…',system:'You are an AI agent working inside a chat. When the user gives you a task: 1) restate the goal in one line, 2) break it into a numbered step-by-step plan with a checklist, 3) execute the analysis step by step in this chat as far as you can, showing your work and results for each step, 4) end with what is done, what remains, and the single next action for the user. Be honest about your limits: you cannot browse the internet, run code, access files or accounts, or take actions outside this chat — if a step needs that, say so and give the user exact instructions to do it. Ask at most one clarifying question only if the task is impossible to start without it. Answer in the same language as the user (English or Indonesian).'}
 };
 function escapeHtml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
@@ -791,6 +850,6 @@ renderMessages();
 renderHistoryList();
 renderCounter();
 </script>
-<script>try{var q=new URLSearchParams(location.search).get('q');if(q){var i=document.querySelector('textarea,input[type=text]');if(i){i.value=q;i.focus();}}}catch(e){}</script>
+<script>try{var sp=new URLSearchParams(location.search);var md=sp.get('mode');if(md){var mb=document.querySelector('.mode-btn[data-mode="'+md+'"]');if(mb)mb.click();}var q=sp.get('q');if(q){var i=document.querySelector('textarea,input[type=text]');if(i){i.value=q;i.focus();}}}catch(e){}</script>
 </body>
 </html>

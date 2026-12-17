@@ -4,6 +4,7 @@
 <script>(function(s){s.dataset.zone='12510957',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F0F10">
 <title>Free AI Chat — DeepSeek V4.1 Flash, No Sign-Up + Free Online Tools | Devanoe</title>
 <meta name="description" content="Chat with DeepSeek V4.1 Flash for free, no sign-up — 20 free messages a day. Plus 14 free online tools: image compressor, QR generator, kompres foto, pas foto, kurs mata uang TKI and more. Gratis, tanpa daftar.">
 <link rel="canonical" href="https://devanoe.com.cfd/">
@@ -77,6 +78,36 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:34px 0 44px;colo
 .foot{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between}
 .foot-links{display:flex;gap:22px;font-weight:600;color:var(--slate)}
 @media(max-width:560px){.nav-links{gap:16px;font-size:14px}.hero{padding-top:48px}.chatbox{flex-direction:column}.chatbox .btn{justify-content:center}}
+
+/* ===== Dark theme (ChatGPT/Claude style) ===== */
+:root{--ink:#ECECEC;--slate:#C4C4C4;--muted:#A3A3A3;--line:#2E2E2E;--bg:#0F0F10;--surface:#1C1C1E;
+--violet:#A78BFA;--blue:#7DD3FC;--grad:linear-gradient(92deg,#A78BFA,#7DD3FC);
+--shadow:none;--shadow-lg:0 24px 48px -24px rgba(0,0,0,.7)}
+body{background:var(--bg);color:var(--ink)}
+header{background:rgba(15,15,16,.88);border-bottom:1px solid var(--line)}
+.logo-mark{background:#ECECEC;color:#0F0F10}
+.nav-links{color:var(--muted)}.nav-links a:hover{color:var(--ink)}
+.btn-primary{background:#ECECEC;color:#0F0F10;box-shadow:none}
+.btn-primary:hover{background:#fff}
+.chatbox{background:#1E1E20;border-color:#333;box-shadow:none;border-radius:28px}
+.chatbox input{color:var(--ink)}
+.chatbox input::placeholder{color:#8E8E8E}
+.chip{background:transparent;border-color:#333;color:var(--slate)}
+.chip:hover{color:var(--ink);border-color:#555}
+.strip{color:var(--muted)}.strip b{color:var(--ink)}
+.sec-head a{color:var(--violet)}
+.card{background:var(--surface);border-color:var(--line);box-shadow:none}
+.card:hover{border-color:#454545;transform:none;background:#222224}
+.card p{color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+.foot-links{color:var(--slate)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:block}
+.feat:hover{border-color:#454545;background:#222224}
+.feat .ico{font-size:26px;margin-bottom:10px}
+.feat h3{font-size:16px;margin-bottom:4px}
+.feat p{font-size:14px;color:var(--muted)}
+.feat.agent{border-color:#4C3D99;background:linear-gradient(160deg,#221C3D,#1C1C1E)}
 </style>
 </head>
 <body>
@@ -112,6 +143,23 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:34px 0 44px;colo
       <span>🧰 <b>14</b> free tools</span>
     </div>
   </div>
+
+
+  <section id="ai-features">
+    <div class="container">
+      <div class="sec-head"><h2>AI features · Fitur AI</h2><a href="ai-chat.html">Open AI Chat →</a></div>
+      <div class="feat-grid">
+        <a class="feat agent" href="ai-chat.html?mode=agent"><div class="ico">🤖</div><h3>AI Agent</h3><p>Give it a task — it breaks it into a step-by-step plan and checklist, then works through it with you in chat. Beri tugas, dibuatkan rencana langkah demi langkah.</p></a>
+        <a class="feat" href="ai-chat.html?mode=write"><div class="ico">✍️</div><h3>Write · Tulis</h3><p>Emails, essays, product descriptions, surat lamaran — ready to use.</p></a>
+        <a class="feat" href="ai-chat.html?mode=summarize"><div class="ico">📝</div><h3>Summarize · Ringkas</h3><p>Paste long text, get a short summary plus key points.</p></a>
+        <a class="feat" href="ai-chat.html?mode=translate"><div class="ico">🌐</div><h3>Translate · Terjemah</h3><p>Indonesian ↔ English, automatically in the right direction.</p></a>
+        <a class="feat" href="ai-chat.html?mode=code"><div class="ico">💻</div><h3>Code · Kode</h3><p>Write, explain and debug code with clear examples.</p></a>
+        <a class="feat" href="ai-chat.html?mode=ideas"><div class="ico">💡</div><h3>Ideas · Ide</h3><p>Brainstorm content, business and project ideas fast.</p></a>
+        <a class="feat" href="ai-chat.html"><div class="ico">📎</div><h3>Attach text files</h3><p>Upload .txt, .md or .csv and ask the AI about it.</p></a>
+        <a class="feat" href="ai-chat.html"><div class="ico">🕘</div><h3>Chat history</h3><p>Your chats are saved on your device — no account needed.</p></a>
+      </div>
+    </div>
+  </section>
 
   <section id="tools">
     <div class="container">
