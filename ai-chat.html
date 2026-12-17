@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this AI chat really free and do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 20 messages per visitor, enforced by the server."}}, {"@type": "Question", "name": "Which AI model powers this chat?", "acceptedAnswer": {"@type": "Answer", "text": "This chat offers DeepSeek V4.1 Flash (default) and GLM 5.3 Flash, subject to server availability. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian."}}, {"@type": "Question", "name": "What happens to the messages I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your messages are sent to an AI server to generate a reply, so do not send passwords, private keys, or other sensitive personal data. Devanoe does not ask for your name or email to use this chat."}}, {"@type": "Question", "name": "Why is there a daily message limit?", "acceptedAnswer": {"@type": "Answer", "text": "Running an AI model costs money per message. The daily limit keeps the chat free for everyone and prevents abuse. The counter above the chat shows how many messages you have left today."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this AI chat really free and do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 20 messages per visitor, enforced by the server."}}, {"@type": "Question", "name": "Which AI model powers this chat?", "acceptedAnswer": {"@type": "Answer", "text": "This chat offers DeepSeek V4.1 Flash (default, fast everyday chat), GLM 5.3 Flash (reasoning + vision), GLM 5.3 (flagship for heavier tasks), Kimi K3.1 Pro (long context / documents) and Qwen Flash (multilingual + vision), subject to server availability. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian."}}, {"@type": "Question", "name": "What happens to the messages I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your messages are sent to an AI server to generate a reply, so do not send passwords, private keys, or other sensitive personal data. Devanoe does not ask for your name or email to use this chat."}}, {"@type": "Question", "name": "Why is there a daily message limit?", "acceptedAnswer": {"@type": "Answer", "text": "Running an AI model costs money per message. The daily limit keeps the chat free for everyone and prevents abuse. The counter above the chat shows how many messages you have left today."}}]}
 </script>
 <style>
 :root{
@@ -353,7 +353,7 @@ footer p,footer ul{color:var(--muted)}
   <div class="tool-hero">
     <h1>Free <span class="grad-text">AI Chat</span></h1>
     <p>Chat with <strong>DeepSeek V4.1 Flash</strong> for free — no sign-up, no account. Ask questions, write, translate, and brainstorm.<br>Chat AI gratis tanpa daftar, bisa Bahasa Indonesia juga.</p>
-    <div class="badges"><span class="badge badge-green">100% Free</span><span class="badge">No sign-up</span><span class="badge">DeepSeek V4.1 Flash</span><span class="badge">EN + Bahasa Indonesia</span></div>
+    <div class="badges"><span class="badge badge-green">100% Free</span><span class="badge">No sign-up</span><span class="badge">5 free AI models</span><span class="badge">EN + Bahasa Indonesia</span></div>
   </div>
 
   <div class="panel chat-panel">
@@ -365,8 +365,11 @@ footer p,footer ul{color:var(--muted)}
       <div class="spacer"></div>
       <label class="model-note" for="modelSelect">Model</label>
       <select class="model-select" id="modelSelect" aria-label="AI model">
-        <option value="deepseek-v4.1-flash" selected>DeepSeek V4.1 Flash</option>
-        <option value="glm-5.3-flash">GLM 5.3 Flash</option>
+        <option value="deepseek-v4.1-flash" selected>DeepSeek V4.1 Flash · cepat</option>
+        <option value="glm-5.3-flash">GLM 5.3 Flash · reasoning</option>
+        <option value="glm-5.3">GLM 5.3 · flagship</option>
+        <option value="kimi-k3.1-pro">Kimi K3.1 Pro · dokumen panjang</option>
+        <option value="qwen3.8-flash-next">Qwen Flash · multibahasa</option>
       </select>
       <span class="model-note">tersedia sesuai server</span>
       <span class="counter" id="counter">20 messages left today</span>
@@ -469,7 +472,7 @@ footer p,footer ul{color:var(--muted)}
       <div class="faq-item"><button class="faq-q" type="button">Is this AI chat really free and do I need an account?<span>+</span></button>
         <div class="faq-a">Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 20 messages per visitor, enforced by the server.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">Which AI model powers this chat?<span>+</span></button>
-        <div class="faq-a">This chat offers DeepSeek V4.1 Flash (default) and GLM 5.3 Flash, subject to server availability. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian.</div></div>
+        <div class="faq-a">This chat offers DeepSeek V4.1 Flash (default, fast everyday chat), GLM 5.3 Flash (reasoning + vision), GLM 5.3 (flagship for heavier tasks), Kimi K3.1 Pro (long context / documents) and Qwen Flash (multilingual + vision), subject to server availability. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">What happens to the messages I send?<span>+</span></button>
         <div class="faq-a">Your messages are sent to an AI server to generate a reply, so do not send passwords, private keys, or other sensitive personal data. Devanoe does not ask for your name or email to use this chat.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">Why is there a daily message limit?<span>+</span></button>
@@ -594,7 +597,7 @@ function renderMarkdown(src){
   closeList();
   return out.join('');
 }
-var ALLOWED_MODELS=['deepseek-v4.1-flash','glm-5.3-flash'];
+var ALLOWED_MODELS=['deepseek-v4.1-flash','glm-5.3-flash','glm-5.3','kimi-k3.1-pro','qwen3.8-flash-next'];
 function buildPayload(hist,mode,maxHist,model){
   var sys=(MODES[mode]||MODES.chat).system;
   var msgs=hist.slice(-maxHist).map(function(m){return {role:m.role,content:m.content}});
@@ -901,6 +904,6 @@ renderMessages();
 renderHistoryList();
 renderCounter();
 </script>
-<script>try{var sp=new URLSearchParams(location.search);var md=sp.get('mode');if(md){var mb=document.querySelector('.mode-btn[data-mode="'+md+'"]');if(mb)mb.click();}var q=sp.get('q');if(q){var i=document.querySelector('textarea,input[type=text]');if(i){i.value=q;i.focus();}}}catch(e){}</script>
+<script>try{var sp=new URLSearchParams(location.search);var sel=document.getElementById('modelSelect');var head=document.querySelector('.chat-head .model');function syncModel(){if(sel&&head&&sel.selectedIndex>=0)head.textContent=sel.options[sel.selectedIndex].text.split(' ·')[0];}if(sel){sel.addEventListener('change',syncModel);var mo=sp.get('model');if(mo){for(var k=0;k<sel.options.length;k++){if(sel.options[k].value===mo){sel.selectedIndex=k;break;}}}syncModel();}var md=sp.get('mode');if(md){var mb=document.querySelector('.mode-btn[data-mode="'+md+'"]');if(mb)mb.click();}var q=sp.get('q');if(q){var i=document.querySelector('textarea,input[type=text]');if(i){i.value=q;i.focus();}}}catch(e){}</script>
 </body>
 </html>
