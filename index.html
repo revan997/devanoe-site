@@ -5,14 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0F0F10">
-<title>Free AI Chat — DeepSeek, GLM, Gemini & More, No Sign-Up | Devanoe</title>
+<title>Free AI Chat — DeepSeek, GLM, Gemini, No Sign-Up</title>
 <meta name="description" content="Free AI chat with DeepSeek V4.1 Flash, GLM 5.3 Flash, Gemini 3.5 Flash, MiniMax and Nemotron — no sign-up, 20 free messages a day. AI agent, writing, summarizing, translating, coding and prompt templates. Chat AI gratis tanpa daftar.">
 <link rel="canonical" href="https://devanoe.com.cfd/">
-<meta property="og:title" content="Free AI Chat — DeepSeek V4.1 Flash, No Sign-Up | Devanoe">
+<meta property="og:title" content="Free AI Chat — DeepSeek, GLM, Gemini, No Sign-Up">
 <meta property="og:description" content="Free AI chat, no sign-up, 20 messages a day. Plus 14 free online tools that run in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://devanoe.com.cfd/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236D28D9'/><stop offset='1' stop-color='%232563EB'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>D</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236D28D9'/><stop offset='1' stop-color='%232563EB'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>✦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TTVKSVS3K0"></script>
@@ -21,10 +21,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","name":"Devanoe","url":"https://devanoe.com.cfd/"},
+{"@type":"WebSite","name":"Free AI Chat","url":"https://devanoe.com.cfd/"},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is the Devanoe AI chat really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get 20 free messages a day with DeepSeek V4.1 Flash, no sign-up and no payment."}},
-{"@type":"Question","name":"Do I need an account to use Devanoe?","acceptedAnswer":{"@type":"Answer","text":"No. The AI chat works without login or sign-up."}},
+{"@type":"Question","name":"Is this AI chat really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get 20 free messages a day with DeepSeek V4.1 Flash, no sign-up and no payment."}},
+{"@type":"Question","name":"Do I need an account to use this AI chat?","acceptedAnswer":{"@type":"Answer","text":"No. The AI chat works without login or sign-up."}},
 {"@type":"Question","name":"What happens to my chat messages?","acceptedAnswer":{"@type":"Answer","text":"Messages are sent to an AI server to generate a reply, so do not send passwords or sensitive data. No name or email is required."}}
 ]}]}
 </script>
@@ -130,15 +130,49 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 .model-tile.main{border-color:#4C3D99;background:linear-gradient(160deg,#221C3D,#1C1C1E)}
 .models-note{color:var(--muted);font-size:13.5px;margin-top:14px}
 @media(max-width:720px){.model-card{grid-template-columns:1fr}}
+
+/* ===== DeepAI-style layout (dark, clean, prompt-first) ===== */
+:root{--bg:#0B0D14;--surface:#141722;--line:#232839;--violet:#8B7CFF;--blue:#4F8CFF;
+--grad:linear-gradient(92deg,#7C5CFF,#2E7CF6)}
+body{background:radial-gradient(900px 480px at 50% -120px,rgba(80,110,255,.16),transparent 65%),var(--bg)}
+header{background:rgba(11,13,20,.82);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{height:56px}
+.logo{font-size:19px;letter-spacing:-.02em}
+.logo-mark{background:var(--grad);color:#fff;border-radius:8px;width:30px;height:30px;font-size:15px}
+.nav-links{font-size:14.5px;font-weight:500;gap:24px}
+.hero{padding:84px 0 30px}
+.hero h1{font-size:clamp(46px,8vw,84px);font-weight:800;letter-spacing:-.03em}
+.hero p.sub{font-size:clamp(16px,2.4vw,21px);color:#A8AFC4}
+.chatbox{max-width:760px;margin-top:40px;background:#171B28;border:1px solid #2A3049;border-radius:18px;padding:8px;box-shadow:0 30px 60px -30px rgba(46,124,246,.45)}
+.chatbox:focus-within{border-color:#4F8CFF}
+.chatbox input{font-size:17px;padding:14px 16px}
+.btn-primary{background:var(--grad);color:#fff;border-radius:12px;padding:14px 26px;font-size:16px}
+.btn-primary:hover{background:linear-gradient(92deg,#8B6CFF,#3E8BFF)}
+.chips{margin-top:18px}
+.chip{border-color:#2A3049;background:rgba(255,255,255,.03)}
+.model-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.mchip{font-size:13.5px;font-weight:600;color:#C9D2E8;background:#141722;border:1px solid #2A3049;border-radius:999px;padding:8px 16px;transition:border-color .15s,background .15s}
+.mchip:hover{border-color:#4F8CFF;background:#1A1F31;color:#fff}
+.mchip.agent{border-color:#4C3D99;color:#C4B5FD}
+.strip{padding-top:30px;font-size:14.5px}
+section{padding:56px 0 8px}
+.sec-head h2{letter-spacing:-.02em}
+.card,.feat,.model-tile,.faq-item{background:#12151F;border-color:#222839;border-radius:14px}
+.card:hover,.feat:hover,.model-tile:hover{background:#171B28;border-color:#33406B}
+.model-tile.main,.feat.agent{background:linear-gradient(160deg,#1B1740,#12151F);border-color:#3D348B}
+.pill{background:rgba(46,204,143,.14);color:#4ADE80}
+footer{border-top:1px solid rgba(255,255,255,.06)}
+@media(max-width:640px){.nav-links{gap:14px;font-size:13.5px}.hero{padding-top:52px}}
 </style>
 </head>
 <body>
 <header>
   <div class="container nav">
-    <a class="logo" href="/"><span class="logo-mark">D</span>Devanoe</a>
+    <a class="logo" href="/"><span class="logo-mark">✦</span>Free&nbsp;AI</a>
     <nav class="nav-links">
       <a href="ai-chat.html">AI Chat</a>
       <a href="#templates">Templates</a>
+      <a href="tools/image-compressor.html">Tools</a>
       <a href="blog.html">Blog</a>
     </nav>
   </div>
@@ -158,6 +192,14 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
       <button class="chip" data-q="Explain quantum computing in simple words">💡 Explain simply</button>
       <button class="chip" data-q="Bantu buat ide konten TikTok untuk jualan online">📱 Ide konten</button>
     </div>
+    <div class="model-chips" aria-label="Choose a free AI model">
+      <a class="mchip" href="ai-chat.html?model=deepseek">DeepSeek V4.1 Flash</a>
+      <a class="mchip" href="ai-chat.html?model=glm">GLM 5.3 Flash</a>
+      <a class="mchip" href="ai-chat.html?model=gemini">Gemini 3.5 Flash</a>
+      <a class="mchip" href="ai-chat.html?model=minimax">MiniMax</a>
+      <a class="mchip" href="ai-chat.html?model=nemotron">Nemotron VL</a>
+      <a class="mchip agent" href="ai-chat.html?mode=agent">🤖 AI Agent</a>
+    </div>
     <div class="strip">
       <span>🤖 <b>5 free AI models</b></span>
       <span>💬 <b>20</b> free messages/day</span>
@@ -174,7 +216,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
         <a class="model-tile main" href="ai-chat.html?model=deepseek">
           <span class="pill">FREE CHAT · TANPA LOGIN</span>
           <h3>DeepSeek V4.1 Flash</h3>
-          <p>Model utama Devanoe: chat cepat harian — menulis, menerjemahkan, ngoding, dan menjawab dalam Bahasa Indonesia maupun English.</p>
+          <p>Model utama: chat cepat harian — menulis, menerjemahkan, ngoding, dan menjawab dalam Bahasa Indonesia maupun English.</p>
           <span class="go">Chat gratis →</span>
         </a>
         <a class="model-tile" href="ai-chat.html?model=glm">
@@ -262,7 +304,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 
 <footer>
   <div class="container foot">
-    <span><b style="color:var(--ink)">Devanoe</b> — free AI chat, no sign-up.</span>
+    <span><b style="color:var(--ink)">Free AI</b> — free AI chat, no sign-up.</span>
     <nav class="mini-links" aria-label="Free tools">
       <a href="tools/image-compressor.html">Free tools</a>
       <a href="tools/kompres-foto.html">Kompres Foto</a>
