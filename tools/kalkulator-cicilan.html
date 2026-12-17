@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script>(function(s){s.dataset.zone='12510957',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Cicilan & KPR Online — Simulasi Kredit | Devanoe</title>
+<meta name="description" content="Hitung simulasi cicilan KPR, kredit mobil, dan pinjaman: harga, DP, bunga, tenor. Lihat cicilan per bulan, total bunga, dan total bayar. Gratis tanpa daftar.">
+<link rel="canonical" href="https://devanoe.com.cfd/tools/kalkulator-cicilan.html">
+<meta property="og:title" content="Kalkulator Cicilan & KPR Online — Simulasi Kredit | Devanoe">
+<meta property="og:description" content="Simulasi cicilan KPR dan kredit: cicilan per bulan, total bunga, total bayar. Gratis dan instan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devanoe.com.cfd/tools/kalkulator-cicilan.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTVKSVS3K0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TTVKSVS3K0');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bagaimana cara menghitung cicilan KPR?", "acceptedAnswer": {"@type": "Answer", "text": "Cicilan anuitas dihitung dari pokok pinjaman (harga dikurangi DP), bunga bulanan, dan jumlah bulan tenor, dengan rumus PMT = P × r / (1 − (1+r)^−n). Hasilnya cicilan tetap tiap bulan, seperti yang ditampilkan tool ini."}}, {"@type": "Question", "name": "DP KPR minimal berapa persen?", "acceptedAnswer": {"@type": "Answer", "text": "Umumnya bank meminta DP 10–20% untuk rumah pertama, tergantung program dan profil peminjam. Semakin besar DP, semakin kecil pokok pinjaman dan total bunga yang dibayar."}}, {"@type": "Question", "name": "Apakah hasil simulasi ini sama dengan penawaran bank?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak persis. Ini perkiraan anuitas bunga tetap. Bunga KPR riil sering floating setelah masa fixed, dan ada biaya provisi, asuransi, serta administrasi. Gunakan hasil ini untuk perencanaan awal, lalu minta rincian resmi ke bank."}}, {"@type": "Question", "name": "Apakah data keuangan saya disimpan?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Semua perhitungan berjalan di browser kamu dan tidak dikirim ke mana pun."}}]}
+</script>
+<style>
+:root{
+  --ink:#0B1020;--slate:#475069;--muted:#7A8199;--line:#E6E8F0;--bg:#F7F8FC;--surface:#fff;
+  --violet:#6D28D9;--blue:#2563EB;--green:#059669;--amber:#D97706;
+  --grad:linear-gradient(92deg,var(--violet),var(--blue));
+  --radius:16px;--radius-lg:22px;
+  --shadow:0 1px 2px rgba(11,16,32,.05),0 8px 24px -12px rgba(11,16,32,.14);
+  --shadow-lg:0 2px 4px rgba(11,16,32,.06),0 24px 48px -16px rgba(37,99,235,.25);
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-head:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.18;letter-spacing:-.01em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;
+  border-radius:12px;border:1px solid transparent;cursor:pointer;transition:all .15s ease;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px rgba(109,40,217,.55)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#C7CCDD}
+.btn-sm{padding:9px 16px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#EEF2FF;color:var(--blue)}
+.badge-green{background:#ECFDF5;color:var(--green)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:800;font-size:21px}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:15px;font-weight:500;color:var(--slate);padding:8px 12px;border-radius:9px}
+.nav-links a:hover{color:var(--ink);background:#EEF0F7}
+.nav-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.burger{display:none;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:var(--surface);padding:14px 20px 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 4px;font-weight:600;border-bottom:1px solid #F0F1F7}
+.crumbs{font-size:13.5px;color:var(--muted);padding:22px 0 0}
+.crumbs a:hover{color:var(--blue)}
+.tool-hero{padding:26px 0 8px;text-align:center}
+.tool-hero h1{font-size:clamp(32px,4.6vw,48px);font-weight:800}
+.tool-hero p{color:var(--slate);max-width:640px;margin:14px auto 0;font-size:16.5px}
+.tool-hero .badges{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:28px;margin:34px auto 0;max-width:920px}
+.dropzone{border:2px dashed #C7CCDD;border-radius:var(--radius);padding:52px 24px;text-align:center;
+  cursor:pointer;transition:all .15s ease;background:#FBFCFE}
+.dropzone:hover,.dropzone.drag{border-color:var(--violet);background:#F5F1FF}
+.dropzone .dz-icon{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:#EDE9FE;
+  color:var(--violet);display:flex;align-items:center;justify-content:center}
+.dropzone h3{font-size:19px}
+.dropzone p{color:var(--muted);font-size:14px;margin-top:6px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:26px}
+.control label{font-weight:600;font-size:14px;display:flex;justify-content:space-between;margin-bottom:10px}
+.control label output{color:var(--violet);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--violet);height:28px}
+select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;
+  font:500 14.5px var(--font-body);background:var(--surface);color:var(--ink)}
+.results{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.result{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:#FCFCFE}
+.result img{width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.result .info{flex:1;min-width:0}
+.result .name{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result .sizes{font-size:13.5px;color:var(--slate);margin-top:2px}
+.save{color:var(--green);font-weight:700}
+.compare{margin-top:26px;display:none}
+.compare h3{font-size:16px;margin-bottom:12px}
+.compare-wrap{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);max-height:420px}
+.compare-wrap img{width:100%;display:block}
+.compare-after{position:absolute;inset:0;overflow:hidden}
+.compare-after img{position:absolute;inset:0;height:100%;object-fit:cover}
+.compare input[type=range]{margin-top:12px}
+.compare .tags{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:6px}
+.actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.privacy{display:flex;gap:12px;align-items:flex-start;background:#ECFDF5;border:1px solid #A7F3D0;
+  border-radius:var(--radius);padding:16px 18px;margin:26px auto 0;max-width:920px;font-size:14.5px;color:#065F46}
+section{padding:64px 0}
+.section-head{max-width:680px;margin:0 auto 36px;text-align:center}
+.section-head .eyebrow{font:700 12.5px var(--font-body);letter-spacing:2.2px;text-transform:uppercase;color:var(--violet)}
+.section-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow)}
+.step .num{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;font-family:var(--font-head);
+  font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step p{color:var(--slate);font-size:14.5px;margin-top:6px}
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:18px 22px;font:600 15.5px var(--font-body);
+  cursor:pointer;display:flex;justify-content:space-between;gap:14px;color:var(--ink)}
+.faq-a{display:none;padding:0 22px 18px;color:var(--slate);font-size:14.5px}
+.faq-item.open .faq-a{display:block}
+.grid{display:grid;gap:20px}.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;
+  box-shadow:var(--shadow);transition:all .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.tool-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tool-icon svg{width:24px;height:24px}
+.tint-blue{background:#DBEAFE;color:var(--blue)}.tint-green{background:#D1FAE5;color:var(--green)}
+.tint-amber{background:#FEF3C7;color:var(--amber)}.tint-cyan{background:#CFFAFE;color:#0891B2}
+.card h3{font-size:17px}.card p{color:var(--slate);font-size:14.5px;margin-top:7px}
+.ad-slot{max-width:970px;margin:0 auto;border:1.5px dashed #CBD2E4;border-radius:var(--radius);
+  background:#FBFCFE;color:var(--muted);text-align:center;padding:26px 16px;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase}
+footer{background:var(--ink);color:#AEB6CC;padding:56px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px}
+footer .logo{color:#fff}
+footer p{font-size:14.5px;margin-top:14px;max-width:300px}
+footer h4{color:#fff;font-size:14px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14.5px}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.09);padding:20px 0;font-size:13.5px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:1020px){.grid-4{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  .nav-links,.nav-actions{display:none}.burger{display:flex}
+  .controls{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+@media(max-width:560px){.grid-4{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}
+  .result{flex-wrap:wrap}.panel{padding:20px}}
+
+.field{margin-top:18px}
+.field label{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+.field input[type=text],.field input[type=number],.field input[type=date]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;font:500 16px var(--font-body);background:var(--surface);color:var(--ink)}
+.field input:focus{outline:2px solid #C4B5FD;border-color:var(--violet)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 14px var(--font-body);cursor:pointer;color:var(--slate)}
+.seg button.active{background:var(--grad);color:#fff;border-color:transparent}
+.big-result{background:#F5F1FF;border:1px solid #DDD6FE;border-radius:var(--radius);padding:22px;margin-top:24px}
+.big-result .label{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--violet)}
+.big-result .value{font-family:var(--font-head);font-size:clamp(20px,3vw,28px);font-weight:800;margin-top:6px;word-break:break-word}
+.rows{margin-top:18px;display:flex;flex-direction:column}
+.rows .row{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.rows .row:last-child{border-bottom:0}
+.rows .row b{font-weight:700;text-align:right}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.err{color:#B91C1C;font-weight:600;font-size:14.5px;margin-top:14px;display:none}
+.preview-wrap{display:none;margin-top:24px;text-align:center}
+.preview-wrap canvas{max-width:min(320px,100%);height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.check{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:500;margin-top:16px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--violet)}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="../index.html"><span class="logo-mark">D</span>Devanoe</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../index.html#tools">Free Tools</a>
+      <a href="../index.html#ai-tools">AI Tools</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="../index.html#pricing">Log in</a>
+      <a class="btn btn-primary btn-sm" href="../index.html#pricing">Get started free</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="../index.html#tools">Free Tools</a>
+    <a href="../index.html#ai-tools">AI Tools</a>
+    <a href="../index.html#blog">Blog</a>
+    <a href="../index.html#pricing">Pricing</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#tools">Free Tools</a> / Kalkulator Cicilan</div>
+
+  <div class="tool-hero">
+    <h1>Kalkulator <span class="grad-text">Cicilan & KPR</span></h1>
+    <p>Simulasikan cicilan KPR rumah, kredit mobil, atau pinjaman lain: isi harga, DP, bunga, dan tenor — cicilan per bulan langsung terhitung.</p>
+    <div class="badges"><span class="badge badge-green">100% Gratis</span><span class="badge">Metode anuitas</span><span class="badge">Hasil instan</span></div>
+  </div>
+
+  <div class="panel">
+
+    <div class="form-grid">
+      <div class="field" style="margin-top:0">
+        <label for="price">Harga / jumlah pinjaman (Rp)</label>
+        <input type="text" id="price" inputmode="numeric" value="300.000.000" autocomplete="off">
+      </div>
+      <div class="field" style="margin-top:0">
+        <label for="dp">Uang muka / DP (%)</label>
+        <input type="number" id="dp" min="0" max="95" step="1" value="20" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="rate">Bunga per tahun (%)</label>
+        <input type="number" id="rate" min="0" max="100" step="0.1" value="6" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="tenor">Tenor (tahun)</label>
+        <input type="number" id="tenor" min="1" max="40" step="1" value="15" inputmode="numeric">
+      </div>
+    </div>
+    <div class="big-result">
+      <div class="label">Cicilan per bulan</div>
+      <div class="value" id="monthly">—</div>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Uang muka (DP)</span><b id="dpAmount">—</b></div>
+      <div class="row"><span>Jumlah pinjaman pokok</span><b id="principal">—</b></div>
+      <div class="row"><span>Total bunga selama tenor</span><b id="totalInterest">—</b></div>
+      <div class="row"><span>Total bayar (DP + semua cicilan)</span><b id="totalPay">—</b></div>
+    </div>
+    <p class="note"><strong>Catatan:</strong> ini simulasi cicilan anuitas (cicilan tetap tiap bulan) untuk perkiraan saja, bukan penawaran bank. Bunga KPR/kredit riil bisa berubah (floating), dan ada biaya provisi, asuransi, serta administrasi yang tidak dihitung di sini.</p>
+
+  </div>
+
+  <div class="privacy">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 22px;margin-top:2px"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+    <div><strong>Privasi aman.</strong> Semua proses berjalan 100% di browser HP/komputer kamu. File dan data yang kamu masukkan tidak diunggah ke server mana pun — tutup tab-nya dan datanya hilang.</div>
+  </div>
+
+  <div style="margin-top:44px"><div class="ad-slot" aria-label="Advertisement"><script type="text/javascript">
+ atOptions = {'key':'497b13ab6fd42b985f98d1c81018d6cf','format':'iframe','height':250,'width':300,'params':{}};
+</script>
+<script type="text/javascript" src="https://bauval.org/22/497b13ab6fd42b985f98d1c81018d6cf/invoke.js"></script></div></div>
+</main>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Cara pakai</div>
+      <h2>Selesai dalam 3 langkah</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Isi harga & DP</h3><p>Masukkan harga rumah/kendaraan atau jumlah pinjaman, lalu persen uang mukanya.</p></div>
+      <div class="step"><div class="num">2</div><h3>Isi bunga & tenor</h3><p>Masukkan bunga per tahun dan lama tenor dalam tahun sesuai penawaran yang kamu pertimbangkan.</p></div>
+      <div class="step"><div class="num">3</div><h3>Baca hasilnya</h3><p>Cicilan per bulan, total bunga, dan total bayar langsung tampil untuk dibandingkan antar pilihan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q" type="button">Bagaimana cara menghitung cicilan KPR?<span>+</span></button>
+        <div class="faq-a">Cicilan anuitas dihitung dari pokok pinjaman (harga dikurangi DP), bunga bulanan, dan jumlah bulan tenor, dengan rumus PMT = P × r / (1 − (1+r)^−n). Hasilnya cicilan tetap tiap bulan, seperti yang ditampilkan tool ini.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button">DP KPR minimal berapa persen?<span>+</span></button>
+        <div class="faq-a">Umumnya bank meminta DP 10–20% untuk rumah pertama, tergantung program dan profil peminjam. Semakin besar DP, semakin kecil pokok pinjaman dan total bunga yang dibayar.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Apakah hasil simulasi ini sama dengan penawaran bank?<span>+</span></button>
+        <div class="faq-a">Tidak persis. Ini perkiraan anuitas bunga tetap. Bunga KPR riil sering floating setelah masa fixed, dan ada biaya provisi, asuransi, serta administrasi. Gunakan hasil ini untuk perencanaan awal, lalu minta rincian resmi ke bank.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Apakah data keuangan saya disimpan?<span>+</span></button>
+        <div class="faq-a">Tidak. Semua perhitungan berjalan di browser kamu dan tidak dikirim ke mana pun.</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Tool terkait</div>
+      <h2>Mungkin kamu juga butuh</h2>
+    </div>
+    <div class="grid grid-4">
+      <a class="card" href="terbilang-rupiah.html">
+        <div class="tool-icon tint-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg></div>
+        <h3>Terbilang Rupiah</h3><p>Ubah angka jadi kata untuk kwitansi dan surat resmi.</p>
+      </a>
+      <a class="card" href="kompres-foto.html">
+        <div class="tool-icon tint-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></div>
+        <h3>Kompres Foto</h3><p>Kecilkan foto ke 50–500 KB untuk CPNS, PPDB, dan lamaran.</p>
+      </a>
+      <a class="card" href="pas-foto.html">
+        <div class="tool-icon tint-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+        <h3>Pas Foto 3x4 & 4x6</h3><p>Resize pas foto untuk lamaran, ijazah, dan pendaftaran.</p>
+      </a>
+      <a class="card" href="hitung-umur.html">
+        <div class="tool-icon tint-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>Hitung Umur</h3><p>Umur persis dari tanggal lahir, hari lahir, dan zodiak.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="../index.html"><span class="logo-mark">D</span>Devanoe</a>
+        <p>Free browser-based tools, honest AI reviews and practical guides — built for creators, developers and digital businesses everywhere.</p>
+      </div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="../index.html#tools">Free Tools</a></li>
+        <li><a href="../index.html#ai-tools">AI Tools Directory</a></li>
+        <li><a href="../index.html#blog">Blog</a></li>
+        <li><a href="../index.html#pricing">Pricing</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="../index.html#blog">About</a></li>
+        <li><a href="#" onclick="mailMe(event)">Contact</a></li>
+        <li><a href="../index.html#blog">Affiliate Disclosure</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="../index.html#blog">Privacy Policy</a></li>
+        <li><a href="../index.html#blog">Terms of Service</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Devanoe. All rights reserved.</span>
+      <span>Tools run locally in your browser</span>
+    </div>
+  </div>
+</footer>
+<script>
+
+var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+document.getElementById('year').textContent=new Date().getFullYear();
+function mailMe(e){e.preventDefault();var u='vano'+'.hunter26',d='gmail'+'.com';window.location.href='mailto:'+u+'@'+d}
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){
+    var item=q.parentElement,open=item.classList.toggle('open');
+    q.querySelector('span').textContent=open?'−':'+';
+  });
+});
+function fmtRp(n){return 'Rp'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function fmtSize(b){if(b<1024)return b+' B';if(b<1024*1024)return (b/1024).toFixed(1)+' KB';return (b/1024/1024).toFixed(2)+' MB'}
+
+
+// ---------- Kalkulator Cicilan & KPR (100% client-side) ----------
+function hitungCicilan(harga,dpPersen,bungaTahunan,tenorTahun){
+  var dp=harga*dpPersen/100;
+  var pokok=harga-dp;
+  var n=Math.round(tenorTahun*12);
+  var r=bungaTahunan/100/12;
+  var cicilan=r===0?pokok/n:pokok*r/(1-Math.pow(1+r,-n));
+  var totalCicilan=cicilan*n;
+  return{dp:dp,pokok:pokok,cicilan:cicilan,totalBunga:totalCicilan-pokok,totalBayar:dp+totalCicilan};
+}
+var priceEl=document.getElementById('price');
+function updateCicilan(){
+  var digits=priceEl.value.replace(/\D/g,'');
+  if(digits)priceEl.value=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  var harga=parseInt(digits||'0',10);
+  var dp=parseFloat(document.getElementById('dp').value)||0;
+  var bunga=parseFloat(document.getElementById('rate').value)||0;
+  var tenor=parseFloat(document.getElementById('tenor').value)||0;
+  if(harga<=0||tenor<=0){
+    ['monthly','dpAmount','principal','totalInterest','totalPay'].forEach(function(id){
+      document.getElementById(id).textContent='—';
+    });
+    return;
+  }
+  dp=Math.min(Math.max(dp,0),95);bunga=Math.max(bunga,0);
+  var h=hitungCicilan(harga,dp,bunga,tenor);
+  document.getElementById('monthly').textContent=fmtRp(h.cicilan)+' / bulan';
+  document.getElementById('dpAmount').textContent=fmtRp(h.dp);
+  document.getElementById('principal').textContent=fmtRp(h.pokok);
+  document.getElementById('totalInterest').textContent=fmtRp(h.totalBunga);
+  document.getElementById('totalPay').textContent=fmtRp(h.totalBayar);
+}
+['price','dp','rate','tenor'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',updateCicilan);
+});
+updateCicilan();
+
+</script>
+</body>
+</html>
