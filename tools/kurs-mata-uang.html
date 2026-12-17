@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script>(function(s){s.dataset.zone='12510957',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurs Mata Uang Online — Konversi Rupiah untuk TKI &amp; PMI | Devanoe</title>
+<meta name="description" content="Cek kurs dan konversi Rupiah ke Ringgit, Riyal, Dolar Taiwan, Hong Kong, Singapura, Yen, Won, dan mata uang tujuan TKI/PMI lainnya. Kurs live, gratis, tanpa daftar.">
+<link rel="canonical" href="https://devanoe.com.cfd/tools/kurs-mata-uang.html">
+<meta property="og:title" content="Kurs Mata Uang Online — Konversi Rupiah untuk TKI &amp; PMI | Devanoe">
+<meta property="og:description" content="Hitung gaji dan kiriman TKI/PMI jadi Rupiah: Ringgit, Riyal, Dolar Taiwan, Yen, Won, dan lainnya. Kurs live, gratis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devanoe.com.cfd/tools/kurs-mata-uang.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTVKSVS3K0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TTVKSVS3K0');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kurs mata uang di sini dari mana dan seberapa baru?", "acceptedAnswer": {"@type": "Answer", "text": "Kurs diambil langsung saat halaman dibuka dari layanan kurs publik (ExchangeRate-API) dan diperbarui harian oleh penyedia datanya. Tanggal kurs terakhir ditampilkan di bawah hasil konversi, jadi kamu bisa cek sendiri seberapa baru datanya."}}, {"@type": "Question", "name": "Kenapa hasil konversi beda dengan kurs bank atau money changer?", "acceptedAnswer": {"@type": "Answer", "text": "Yang ditampilkan di sini adalah kurs tengah indikatif antarbank. Bank, money changer, dan layanan remitansi memakai kurs jual/beli mereka sendiri plus biaya transfer, jadi jumlah Rupiah yang benar-benar diterima biasanya sedikit lebih kecil. Selalu cek kurs final sebelum mengirim uang."}}, {"@type": "Question", "name": "Mata uang negara tujuan TKI/PMI apa saja yang didukung?", "acceptedAnswer": {"@type": "Answer", "text": "Ringgit Malaysia (MYR), Riyal Arab Saudi (SAR), Dolar Taiwan (TWD), Dolar Hong Kong (HKD), Dolar Singapura (SGD), Yen Jepang (JPY), Won Korea Selatan (KRW), Dirham UEA/Dubai (AED), Riyal Qatar (QAR), dan Dolar Brunei (BND), plus Rupiah, Dolar AS, Euro, dan Dolar Australia."}}, {"@type": "Question", "name": "Apakah tool ini gratis dan data saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Gratis dan tanpa daftar. Jumlah yang kamu ketik dihitung di browser kamu sendiri dan tidak dikirim ke mana pun; halaman ini hanya mengambil data kurs publik. Ini alat bantu hitung, bukan saran keuangan."}}]}
+</script>
+<style>
+:root{
+  --ink:#0B1020;--slate:#475069;--muted:#7A8199;--line:#E6E8F0;--bg:#F7F8FC;--surface:#fff;
+  --violet:#6D28D9;--blue:#2563EB;--green:#059669;--amber:#D97706;
+  --grad:linear-gradient(92deg,var(--violet),var(--blue));
+  --radius:16px;--radius-lg:22px;
+  --shadow:0 1px 2px rgba(11,16,32,.05),0 8px 24px -12px rgba(11,16,32,.14);
+  --shadow-lg:0 2px 4px rgba(11,16,32,.06),0 24px 48px -16px rgba(37,99,235,.25);
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-head:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.18;letter-spacing:-.01em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;
+  border-radius:12px;border:1px solid transparent;cursor:pointer;transition:all .15s ease;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px rgba(109,40,217,.55)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#C7CCDD}
+.btn-sm{padding:9px 16px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#EEF2FF;color:var(--blue)}
+.badge-green{background:#ECFDF5;color:var(--green)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:800;font-size:21px}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:15px;font-weight:500;color:var(--slate);padding:8px 12px;border-radius:9px}
+.nav-links a:hover{color:var(--ink);background:#EEF0F7}
+.nav-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.burger{display:none;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:var(--surface);padding:14px 20px 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 4px;font-weight:600;border-bottom:1px solid #F0F1F7}
+.crumbs{font-size:13.5px;color:var(--muted);padding:22px 0 0}
+.crumbs a:hover{color:var(--blue)}
+.tool-hero{padding:26px 0 8px;text-align:center}
+.tool-hero h1{font-size:clamp(32px,4.6vw,48px);font-weight:800}
+.tool-hero p{color:var(--slate);max-width:640px;margin:14px auto 0;font-size:16.5px}
+.tool-hero .badges{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:28px;margin:34px auto 0;max-width:920px}
+.dropzone{border:2px dashed #C7CCDD;border-radius:var(--radius);padding:52px 24px;text-align:center;
+  cursor:pointer;transition:all .15s ease;background:#FBFCFE}
+.dropzone:hover,.dropzone.drag{border-color:var(--violet);background:#F5F1FF}
+.dropzone .dz-icon{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:#EDE9FE;
+  color:var(--violet);display:flex;align-items:center;justify-content:center}
+.dropzone h3{font-size:19px}
+.dropzone p{color:var(--muted);font-size:14px;margin-top:6px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:26px}
+.control label{font-weight:600;font-size:14px;display:flex;justify-content:space-between;margin-bottom:10px}
+.control label output{color:var(--violet);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--violet);height:28px}
+select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;
+  font:500 14.5px var(--font-body);background:var(--surface);color:var(--ink)}
+.results{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.result{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:#FCFCFE}
+.result img{width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.result .info{flex:1;min-width:0}
+.result .name{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result .sizes{font-size:13.5px;color:var(--slate);margin-top:2px}
+.save{color:var(--green);font-weight:700}
+.compare{margin-top:26px;display:none}
+.compare h3{font-size:16px;margin-bottom:12px}
+.compare-wrap{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);max-height:420px}
+.compare-wrap img{width:100%;display:block}
+.compare-after{position:absolute;inset:0;overflow:hidden}
+.compare-after img{position:absolute;inset:0;height:100%;object-fit:cover}
+.compare input[type=range]{margin-top:12px}
+.compare .tags{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:6px}
+.actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.privacy{display:flex;gap:12px;align-items:flex-start;background:#ECFDF5;border:1px solid #A7F3D0;
+  border-radius:var(--radius);padding:16px 18px;margin:26px auto 0;max-width:920px;font-size:14.5px;color:#065F46}
+section{padding:64px 0}
+.section-head{max-width:680px;margin:0 auto 36px;text-align:center}
+.section-head .eyebrow{font:700 12.5px var(--font-body);letter-spacing:2.2px;text-transform:uppercase;color:var(--violet)}
+.section-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow)}
+.step .num{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;font-family:var(--font-head);
+  font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step p{color:var(--slate);font-size:14.5px;margin-top:6px}
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:18px 22px;font:600 15.5px var(--font-body);
+  cursor:pointer;display:flex;justify-content:space-between;gap:14px;color:var(--ink)}
+.faq-a{display:none;padding:0 22px 18px;color:var(--slate);font-size:14.5px}
+.faq-item.open .faq-a{display:block}
+.grid{display:grid;gap:20px}.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;
+  box-shadow:var(--shadow);transition:all .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.tool-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tool-icon svg{width:24px;height:24px}
+.tint-blue{background:#DBEAFE;color:var(--blue)}.tint-green{background:#D1FAE5;color:var(--green)}
+.tint-amber{background:#FEF3C7;color:var(--amber)}.tint-cyan{background:#CFFAFE;color:#0891B2}
+.card h3{font-size:17px}.card p{color:var(--slate);font-size:14.5px;margin-top:7px}
+.ad-slot{max-width:970px;margin:0 auto;border:1.5px dashed #CBD2E4;border-radius:var(--radius);
+  background:#FBFCFE;color:var(--muted);text-align:center;padding:26px 16px;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase}
+footer{background:var(--ink);color:#AEB6CC;padding:56px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px}
+footer .logo{color:#fff}
+footer p{font-size:14.5px;margin-top:14px;max-width:300px}
+footer h4{color:#fff;font-size:14px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14.5px}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.09);padding:20px 0;font-size:13.5px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:1020px){.grid-4{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  .nav-links,.nav-actions{display:none}.burger{display:flex}
+  .controls{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+@media(max-width:560px){.grid-4{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}
+  .result{flex-wrap:wrap}.panel{padding:20px}}
+
+.field{margin-top:18px}
+.field label{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+.field input[type=text],.field input[type=number],.field input[type=date]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;font:500 16px var(--font-body);background:var(--surface);color:var(--ink)}
+.field input:focus{outline:2px solid #C4B5FD;border-color:var(--violet)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 14px var(--font-body);cursor:pointer;color:var(--slate)}
+.seg button.active{background:var(--grad);color:#fff;border-color:transparent}
+.big-result{background:#F5F1FF;border:1px solid #DDD6FE;border-radius:var(--radius);padding:22px;margin-top:24px}
+.big-result .label{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--violet)}
+.big-result .value{font-family:var(--font-head);font-size:clamp(20px,3vw,28px);font-weight:800;margin-top:6px;word-break:break-word}
+.rows{margin-top:18px;display:flex;flex-direction:column}
+.rows .row{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.rows .row:last-child{border-bottom:0}
+.rows .row b{font-weight:700;text-align:right}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.err{color:#B91C1C;font-weight:600;font-size:14.5px;margin-top:14px;display:none}
+.preview-wrap{display:none;margin-top:24px;text-align:center}
+.preview-wrap canvas{max-width:min(320px,100%);height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.check{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:500;margin-top:16px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--violet)}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+.conv-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end;margin-top:6px}
+.swap-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#F5F1FF;color:var(--violet);cursor:pointer;display:flex;align-items:center;justify-content:center;margin-bottom:2px;transition:all .15s ease}
+.swap-btn:hover{background:var(--violet);color:#fff;transform:rotate(180deg)}
+.rate-line{font-size:15px;color:var(--slate);margin-top:10px}
+.updated{font-size:13.5px;color:var(--muted);margin-top:4px}
+.table-wrap{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:var(--radius)}
+table.kurs{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+table.kurs th{background:#F5F1FF;text-align:left;padding:12px 16px;font-weight:700}
+table.kurs td{padding:11px 16px;border-top:1px solid var(--line)}
+table.kurs td.num,table.kurs th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.kurs tr:hover td{background:#FCFCFE}
+.status{font-size:14.5px;color:var(--slate);margin-top:16px}
+@media(max-width:640px){.conv-grid{grid-template-columns:1fr}.swap-btn{margin:0 auto;transform:rotate(90deg)}.swap-btn:hover{transform:rotate(270deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="../index.html"><span class="logo-mark">D</span>Devanoe</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../index.html#tools">Free Tools</a>
+      <a href="../index.html#ai-tools">AI Tools</a>
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="../index.html#pricing">Log in</a>
+      <a class="btn btn-primary btn-sm" href="../index.html#pricing">Get started free</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="../index.html#tools">Free Tools</a>
+    <a href="../index.html#ai-tools">AI Tools</a>
+    <a href="../index.html#blog">Blog</a>
+    <a href="../index.html#pricing">Pricing</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#tools">Free Tools</a> / Kurs Mata Uang</div>
+
+  <div class="tool-hero">
+    <h1>Kurs <span class="grad-text">Mata Uang</span> Online</h1>
+    <p>Konversi Rupiah ke mata uang negara tujuan TKI/PMI — Ringgit Malaysia, Riyal Arab Saudi, Dolar Taiwan &amp; Hong Kong, Yen, Won, dan lainnya. Cocok buat hitung gaji dan kiriman ke keluarga.</p>
+    <div class="badges"><span class="badge badge-green">100% Gratis</span><span class="badge">Kurs live</span><span class="badge">Tanpa daftar</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="field" style="margin-top:0">
+      <label for="amount">Jumlah</label>
+      <input type="text" id="amount" value="1.500" inputmode="decimal" autocomplete="off">
+    </div>
+    <div class="conv-grid">
+      <div class="field" style="margin-top:0">
+        <label for="fromCur">Dari mata uang</label>
+        <select id="fromCur"></select>
+      </div>
+      <button class="swap-btn" id="swapBtn" type="button" aria-label="Tukar mata uang">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>
+      </button>
+      <div class="field" style="margin-top:0">
+        <label for="toCur">Ke mata uang</label>
+        <select id="toCur"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Preset gaji umum (mata uang asing → Rupiah)</label>
+      <div class="seg" id="presetSeg">
+        <button type="button" data-amt="1000">1.000</button>
+        <button type="button" data-amt="1500">1.500</button>
+        <button type="button" data-amt="2000">2.000</button>
+        <button type="button" data-amt="3000">3.000</button>
+      </div>
+    </div>
+
+    <p class="status" id="status">Mengambil kurs terbaru…</p>
+    <p class="err" id="errBox"></p>
+    <div class="actions" id="retryWrap" style="display:none;margin-top:14px">
+      <button class="btn btn-primary btn-sm" id="retryBtn" type="button">Coba lagi</button>
+    </div>
+
+    <div class="big-result" id="resultBox" style="display:none">
+      <div class="label">Hasil konversi</div>
+      <div class="value" id="resultValue">—</div>
+      <div class="rate-line" id="rateLine"></div>
+      <div class="updated" id="updatedLine"></div>
+    </div>
+
+    <div id="tableWrap" style="display:none">
+      <h3 style="margin-top:30px;font-size:18px">Tabel kurs cepat ke Rupiah</h3>
+      <p class="note" style="margin-top:6px">Buat perkiraan kiriman: nilai 1 unit mata uang asing, dan Rp1.000.000 itu berapa unit asing.</p>
+      <div class="table-wrap">
+        <table class="kurs">
+          <thead><tr><th>Mata uang</th><th class="num">1 unit = Rupiah</th><th class="num">Rp1.000.000 =</th></tr></thead>
+          <tbody id="kursBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="note"><strong>Catatan jujur:</strong> kurs di sini adalah kurs tengah indikatif untuk perkiraan. Kurs bank, money changer, dan layanan remitansi bisa berbeda dan biasanya ada biaya transfer, jadi Rupiah yang diterima bisa lebih kecil. Ini bukan saran keuangan.</p>
+  </div>
+
+  <div class="privacy">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 22px;margin-top:2px"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+    <div><strong>Privasi aman.</strong> Jumlah yang kamu ketik dihitung 100% di browser HP/komputer kamu dan tidak dikirim ke server mana pun. Halaman ini hanya mengambil data kurs publik.</div>
+  </div>
+
+  <div style="margin-top:44px"><div class="ad-slot" aria-label="Advertisement"><script type="text/javascript">
+ atOptions = {'key':'497b13ab6fd42b985f98d1c81018d6cf','format':'iframe','height':250,'width':300,'params':{}};
+</script>
+<script type="text/javascript" src="https://bauval.org/22/497b13ab6fd42b985f98d1c81018d6cf/invoke.js"></script></div></div>
+</main>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Cara pakai</div>
+      <h2>Selesai dalam 3 langkah</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Masukkan jumlah</h3><p>Ketik nominal gaji atau kiriman, atau pakai preset 1.000–3.000.</p></div>
+      <div class="step"><div class="num">2</div><h3>Pilih mata uang</h3><p>Pilih mata uang negara tempat bekerja dan tujuan konversinya; tombol tengah untuk menukar arah.</p></div>
+      <div class="step"><div class="num">3</div><h3>Lihat hasilnya</h3><p>Hasil, kurs per unit, dan tanggal kurs langsung tampil. Cek tabel kurs cepat untuk perkiraan kiriman.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q" type="button">Kurs mata uang di sini dari mana dan seberapa baru?<span>+</span></button>
+        <div class="faq-a">Kurs diambil langsung saat halaman dibuka dari layanan kurs publik (ExchangeRate-API) dan diperbarui harian oleh penyedia datanya. Tanggal kurs terakhir ditampilkan di bawah hasil konversi, jadi kamu bisa cek sendiri seberapa baru datanya.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Kenapa hasil konversi beda dengan kurs bank atau money changer?<span>+</span></button>
+        <div class="faq-a">Yang ditampilkan di sini adalah kurs tengah indikatif antarbank. Bank, money changer, dan layanan remitansi memakai kurs jual/beli mereka sendiri plus biaya transfer, jadi jumlah Rupiah yang benar-benar diterima biasanya sedikit lebih kecil. Selalu cek kurs final sebelum mengirim uang.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Mata uang negara tujuan TKI/PMI apa saja yang didukung?<span>+</span></button>
+        <div class="faq-a">Ringgit Malaysia (MYR), Riyal Arab Saudi (SAR), Dolar Taiwan (TWD), Dolar Hong Kong (HKD), Dolar Singapura (SGD), Yen Jepang (JPY), Won Korea Selatan (KRW), Dirham UEA/Dubai (AED), Riyal Qatar (QAR), dan Dolar Brunei (BND), plus Rupiah, Dolar AS, Euro, dan Dolar Australia.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Apakah tool ini gratis dan data saya aman?<span>+</span></button>
+        <div class="faq-a">Gratis dan tanpa daftar. Jumlah yang kamu ketik dihitung di browser kamu sendiri dan tidak dikirim ke mana pun; halaman ini hanya mengambil data kurs publik. Ini alat bantu hitung, bukan saran keuangan.</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Tool terkait</div>
+      <h2>Mungkin kamu juga butuh</h2>
+    </div>
+    <div class="grid grid-4">
+      <a class="card" href="terbilang-rupiah.html">
+        <div class="tool-icon tint-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg></div>
+        <h3>Terbilang Rupiah</h3><p>Ubah angka jadi kata untuk kwitansi dan surat resmi.</p>
+      </a>
+      <a class="card" href="kalkulator-cicilan.html">
+        <div class="tool-icon tint-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></div>
+        <h3>Kalkulator Cicilan &amp; KPR</h3><p>Simulasi cicilan rumah, mobil, dan pinjaman per bulan.</p>
+      </a>
+      <a class="card" href="kompres-foto.html">
+        <div class="tool-icon tint-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></div>
+        <h3>Kompres Foto ke KB</h3><p>Kecilkan foto ke 50–500 KB untuk pendaftaran dan lamaran.</p>
+      </a>
+      <a class="card" href="hitung-umur.html">
+        <div class="tool-icon tint-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>Hitung Umur</h3><p>Umur persis dari tanggal lahir, hari lahir, dan zodiak.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="../index.html"><span class="logo-mark">D</span>Devanoe</a>
+        <p>Free browser-based tools, honest AI reviews and practical guides — built for creators, developers and digital businesses everywhere.</p>
+      </div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="../index.html#tools">Free Tools</a></li>
+        <li><a href="../index.html#ai-tools">AI Tools Directory</a></li>
+        <li><a href="../index.html#blog">Blog</a></li>
+        <li><a href="../index.html#pricing">Pricing</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="../index.html#blog">About</a></li>
+        <li><a href="#" onclick="mailMe(event)">Contact</a></li>
+        <li><a href="../index.html#blog">Affiliate Disclosure</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="../index.html#blog">Privacy Policy</a></li>
+        <li><a href="../index.html#blog">Terms of Service</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Devanoe. All rights reserved.</span>
+      <span>Tools run locally in your browser</span>
+    </div>
+  </div>
+</footer>
+<script>
+
+var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+document.getElementById('year').textContent=new Date().getFullYear();
+function mailMe(e){e.preventDefault();var u='vano'+'.hunter26',d='gmail'+'.com';window.location.href='mailto:'+u+'@'+d}
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){
+    var item=q.parentElement,open=item.classList.toggle('open');
+    q.querySelector('span').textContent=open?'−':'+';
+  });
+});
+
+// ---------- Kurs Mata Uang TKI/PMI (kurs live, hitung di browser) ----------
+var CURRENCIES=[
+  {code:'IDR',name:'Rupiah Indonesia'},
+  {code:'MYR',name:'Ringgit Malaysia'},
+  {code:'SAR',name:'Riyal Arab Saudi'},
+  {code:'TWD',name:'Dolar Taiwan'},
+  {code:'HKD',name:'Dolar Hong Kong'},
+  {code:'SGD',name:'Dolar Singapura'},
+  {code:'JPY',name:'Yen Jepang'},
+  {code:'KRW',name:'Won Korea Selatan'},
+  {code:'AED',name:'Dirham UEA (Dubai)'},
+  {code:'QAR',name:'Riyal Qatar'},
+  {code:'BND',name:'Dolar Brunei'},
+  {code:'USD',name:'Dolar Amerika Serikat'},
+  {code:'EUR',name:'Euro'},
+  {code:'AUD',name:'Dolar Australia'}
+];
+var ZERO_DEC={IDR:1,JPY:1,KRW:1};
+var rates=null,ratesDate=null;
+
+function convert(amount,from,to,rates){
+  if(!rates||!rates[from]||!rates[to])return null;
+  return amount/rates[from]*rates[to];
+}
+function parseAmount(s){
+  if(typeof s!=='string')return NaN;
+  s=s.trim().replace(/\s/g,'');
+  if(!s)return NaN;
+  // Format Indonesia: titik = ribuan, koma = desimal. "1.500,50" -> 1500.50 ; "1500.5" tetap 1500.5
+  if(s.indexOf(',')>-1){s=s.replace(/\./g,'').replace(',','.');}
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'');}
+  var n=parseFloat(s);
+  return isFinite(n)?n:NaN;
+}
+function fmtMoney(value,code){
+  var dec=ZERO_DEC[code]?0:2;
+  try{
+    return new Intl.NumberFormat('id-ID',{style:'currency',currency:code,minimumFractionDigits:dec,maximumFractionDigits:dec}).format(value);
+  }catch(e){
+    return code+' '+value.toLocaleString('id-ID',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  }
+}
+function fmtNum(value,dec){
+  return value.toLocaleString('id-ID',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+
+var amountEl=document.getElementById('amount'),fromEl=document.getElementById('fromCur'),toEl=document.getElementById('toCur');
+var statusEl=document.getElementById('status'),errEl=document.getElementById('errBox'),retryWrap=document.getElementById('retryWrap');
+CURRENCIES.forEach(function(c){
+  var o1=document.createElement('option');o1.value=c.code;o1.textContent=c.code+' — '+c.name;fromEl.appendChild(o1);
+  var o2=document.createElement('option');o2.value=c.code;o2.textContent=c.code+' — '+c.name;toEl.appendChild(o2);
+});
+fromEl.value='MYR';toEl.value='IDR';
+
+function render(){
+  if(!rates)return;
+  var amount=parseAmount(amountEl.value),from=fromEl.value,to=toEl.value;
+  var box=document.getElementById('resultBox');
+  if(isNaN(amount)||amount<0){
+    document.getElementById('resultValue').textContent='Masukkan jumlah yang valid';
+    document.getElementById('rateLine').textContent='';
+    box.style.display='block';return;
+  }
+  var result=convert(amount,from,to,rates);
+  var unit=convert(1,from,to,rates),unitBack=convert(1,to,from,rates);
+  document.getElementById('resultValue').textContent=fmtMoney(result,to);
+  document.getElementById('rateLine').textContent=
+    fmtNum(amount,ZERO_DEC[from]?0:2)+' '+from+' = '+fmtMoney(result,to)+
+    ' · 1 '+from+' = '+fmtMoney(unit,to)+' · 1 '+to+' = '+fmtNum(unitBack,unitBack<0.01?6:4)+' '+from;
+  document.getElementById('updatedLine').textContent=ratesDate?('Kurs terakhir diperbarui: '+ratesDate):'';
+  box.style.display='block';
+}
+function renderTable(){
+  if(!rates)return;
+  var body=document.getElementById('kursBody');body.innerHTML='';
+  CURRENCIES.forEach(function(c){
+    if(c.code==='IDR')return;
+    var oneToIdr=convert(1,c.code,'IDR',rates);
+    var millionToUnit=convert(1000000,'IDR',c.code,rates);
+    var tr=document.createElement('tr');
+    var td1=document.createElement('td');td1.textContent=c.code+' — '+c.name;
+    var td2=document.createElement('td');td2.className='num';td2.textContent=fmtMoney(oneToIdr,'IDR');
+    var td3=document.createElement('td');td3.className='num';
+    td3.textContent=fmtNum(millionToUnit,ZERO_DEC[c.code]?0:2)+' '+c.code;
+    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);body.appendChild(tr);
+  });
+  document.getElementById('tableWrap').style.display='block';
+}
+function validRates(r){
+  if(!r)return false;
+  return CURRENCIES.every(function(c){return typeof r[c.code]==='number'&&r[c.code]>0});
+}
+function fetchJson(url){
+  return fetch(url).then(function(res){
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return res.json();
+  });
+}
+function loadRates(){
+  statusEl.textContent='Mengambil kurs terbaru…';statusEl.style.display='block';
+  errEl.style.display='none';retryWrap.style.display='none';
+  fetchJson('https://open.er-api.com/v6/latest/USD').then(function(data){
+    if(!validRates(data.rates))throw new Error('data tidak lengkap');
+    rates=data.rates;
+    ratesDate=data.time_last_update_utc?new Date(data.time_last_update_utc).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):null;
+    done();
+  }).catch(function(){
+    fetchJson('https://api.exchangerate.host/latest?base=USD').then(function(data){
+      if(!validRates(data.rates))throw new Error('data tidak lengkap');
+      rates=data.rates;
+      ratesDate=data.date?new Date(data.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):null;
+      done();
+    }).catch(function(){
+      rates=null;
+      statusEl.style.display='none';
+      errEl.textContent='Maaf, kurs terbaru gagal diambil. Periksa koneksi internet kamu lalu coba lagi — kami tidak menampilkan kurs karangan.';
+      errEl.style.display='block';retryWrap.style.display='flex';
+      document.getElementById('resultBox').style.display='none';
+      document.getElementById('tableWrap').style.display='none';
+    });
+  });
+  function done(){
+    statusEl.style.display='none';
+    render();renderTable();
+  }
+}
+document.getElementById('retryBtn').addEventListener('click',loadRates);
+document.getElementById('swapBtn').addEventListener('click',function(){
+  var t=fromEl.value;fromEl.value=toEl.value;toEl.value=t;render();
+});
+[amountEl,fromEl,toEl].forEach(function(el){el.addEventListener('input',render);el.addEventListener('change',render)});
+document.querySelectorAll('#presetSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#presetSeg button').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    amountEl.value=fmtNum(parseInt(b.dataset.amt,10),0);
+    if(fromEl.value==='IDR')fromEl.value='MYR';
+    toEl.value='IDR';
+    render();
+  });
+});
+loadRates();
+</script>
+</body>
+</html>
