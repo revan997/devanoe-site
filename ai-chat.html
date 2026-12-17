@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this AI chat really free and do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 20 messages per visitor, enforced by the server."}}, {"@type": "Question", "name": "Which AI model powers this chat?", "acceptedAnswer": {"@type": "Answer", "text": "This chat is powered by DeepSeek V4.1 Flash. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian."}}, {"@type": "Question", "name": "What happens to the messages I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your messages are sent to an AI server to generate a reply, so do not send passwords, private keys, or other sensitive personal data. Devanoe does not ask for your name or email to use this chat."}}, {"@type": "Question", "name": "Why is there a daily message limit?", "acceptedAnswer": {"@type": "Answer", "text": "Running an AI model costs money per message. The daily limit keeps the chat free for everyone and prevents abuse. The counter above the chat shows how many messages you have left today."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this AI chat really free and do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 20 messages per visitor, enforced by the server."}}, {"@type": "Question", "name": "Which AI model powers this chat?", "acceptedAnswer": {"@type": "Answer", "text": "This chat offers DeepSeek V4.1 Flash (default) and GLM 5.3 Flash, subject to server availability. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian."}}, {"@type": "Question", "name": "What happens to the messages I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your messages are sent to an AI server to generate a reply, so do not send passwords, private keys, or other sensitive personal data. Devanoe does not ask for your name or email to use this chat."}}, {"@type": "Question", "name": "Why is there a daily message limit?", "acceptedAnswer": {"@type": "Answer", "text": "Running an AI model costs money per message. The daily limit keeps the chat free for everyone and prevents abuse. The counter above the chat shows how many messages you have left today."}}]}
 </script>
 <style>
 :root{
@@ -314,6 +314,17 @@ header{background:rgba(15,15,16,.88);border-bottom:1px solid var(--line)}
 .ad-slot{border-color:#333;background:#171718;color:var(--muted)}
 footer{background:#0A0A0B;color:var(--muted);border-top:1px solid var(--line)}
 footer p,footer ul{color:var(--muted)}
+
+.template-panel{display:none;padding:14px 20px;background:#171718;border-bottom:1px solid var(--line)}
+.template-panel.open{display:block}
+.template-panel h3{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.template-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.template-btn{text-align:left;background:#1E1E20;border:1px solid #333;border-radius:12px;padding:11px 13px;color:var(--ink);cursor:pointer;font:500 13.5px var(--font-body)}
+.template-btn:hover{border-color:#555;background:#242426}
+.template-btn small{display:block;color:var(--muted);margin-top:2px;font-size:12px}
+.model-select{background:#242426;color:var(--ink);border:1px solid #333;border-radius:999px;padding:7px 12px;font:600 13px var(--font-body);cursor:pointer}
+.model-note{font-size:12px;color:var(--muted)}
+@media(max-width:560px){.template-panel{padding:12px 14px}.model-note{display:none}}
 </style>
 </head>
 <body>
@@ -352,8 +363,15 @@ footer p,footer ul{color:var(--muted)}
         <div class="sub">Free AI assistant · Asisten AI gratis</div>
       </div>
       <div class="spacer"></div>
+      <label class="model-note" for="modelSelect">Model</label>
+      <select class="model-select" id="modelSelect" aria-label="AI model">
+        <option value="deepseek-v4.1-flash" selected>DeepSeek V4.1 Flash</option>
+        <option value="glm-5.3-flash">GLM 5.3 Flash</option>
+      </select>
+      <span class="model-note">tersedia sesuai server</span>
       <span class="counter" id="counter">20 messages left today</span>
       <button class="btn btn-ghost btn-sm" id="historyBtn" type="button" aria-expanded="false">☰ History</button>
+      <button class="btn btn-ghost btn-sm" id="templatesBtn" type="button" aria-expanded="false">✨ Templates</button>
       <button class="btn btn-ghost btn-sm" id="newChatBtn" type="button">+ New chat</button>
     </div>
 
@@ -382,6 +400,23 @@ footer p,footer ul{color:var(--muted)}
       <button class="mode-btn" type="button" data-mode="code">💻 Kode</button>
       <button class="mode-btn" type="button" data-mode="ideas">💡 Ide</button>
       <button class="mode-btn" type="button" data-mode="agent">🤖 Agent</button>
+    </div>
+    <div class="template-panel" id="templatePanel">
+      <h3>Prompt Templates · Template siap pakai</h3>
+      <div class="template-grid">
+        <button class="template-btn" type="button" data-template="Buatkan CV profesional untuk posisi [posisi] dengan pengalaman [pengalaman]. Susun rapi: ringkasan, pengalaman, keahlian, pendidikan.">📄 Buat CV<small>CV lamaran kerja</small></button>
+        <button class="template-btn" type="button" data-template="Buatkan 5 pilihan caption Instagram menarik untuk [produk/topik], lengkap dengan hashtag dan call to action.">📸 Caption Instagram<small>Caption + hashtag</small></button>
+        <button class="template-btn" type="button" data-template="Tuliskan email profesional dalam Bahasa Indonesia tentang [tujuan email] kepada [penerima], sopan dan singkat.">✉️ Email Profesional<small>Email kerja sopan</small></button>
+        <button class="template-btn" type="button" data-template="Jelaskan materi [topik] dengan bahasa sederhana, beri contoh, lalu buat 3 soal latihan beserta jawabannya.">📚 Belajar Materi<small>Jelaskan + contoh + latihan</small></button>
+        <button class="template-btn" type="button" data-template="Beri 10 ide bisnis modal kecil yang realistis di Indonesia untuk [minat/keahlian], lengkap dengan perkiraan modal dan cara mulai.">💡 Ide Bisnis<small>Ide modal kecil</small></button>
+        <button class="template-btn" type="button" data-template="Perbaiki grammar dan ejaan teks berikut tanpa mengubah maknanya, lalu jelaskan perbaikan utamanya: [tempel teks]">✅ Perbaiki Grammar<small>Grammar EN/ID</small></button>
+        <button class="template-btn" type="button" data-template="Buatkan surat lamaran kerja singkat dan profesional untuk posisi [posisi] di [nama perusahaan].">💼 Surat Lamaran<small>Surat lamaran kerja</small></button>
+        <button class="template-btn" type="button" data-template="Buatkan 7 ide konten TikTok/Reels seminggu untuk [niche/produk], lengkap dengan hook 3 detik pertama.">📱 Ide Konten<small>Konten TikTok/Reels</small></button>
+        <button class="template-btn" type="button" data-template="Bantu kerjakan soal ini langkah demi langkah dan jelaskan caranya: [tulis soal]">🧮 Bantu PR / Tugas<small>Langkah demi langkah</small></button>
+        <button class="template-btn" type="button" data-template="Terjemahkan teks berikut ke Bahasa Inggris yang natural, lalu jelaskan 3 frasa pentingnya: [tempel teks]">🌐 Terjemah + Jelaskan<small>ID ↔ EN</small></button>
+        <button class="template-btn" type="button" data-template="Buatkan kode [bahasa pemrograman] untuk [kebutuhan], dengan komentar dan penjelasan cara menjalankannya.">💻 Buat Kode<small>Kode + penjelasan</small></button>
+        <button class="template-btn" type="button" data-template="Buatkan rencana langkah demi langkah + checklist untuk menyelesaikan tugas ini: [tulis tugas]">🤖 Rencana Tugas<small>Mode agent</small></button>
+      </div>
     </div>
     <div class="attach-bar" id="attachBar"><span>📎</span><span id="attachName"></span><span class="spacer"></span><button class="act-btn" id="attachRemove" type="button">Remove</button></div>
 
@@ -434,7 +469,7 @@ footer p,footer ul{color:var(--muted)}
       <div class="faq-item"><button class="faq-q" type="button">Is this AI chat really free and do I need an account?<span>+</span></button>
         <div class="faq-a">Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 20 messages per visitor, enforced by the server.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">Which AI model powers this chat?<span>+</span></button>
-        <div class="faq-a">This chat is powered by DeepSeek V4.1 Flash. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian.</div></div>
+        <div class="faq-a">This chat offers DeepSeek V4.1 Flash (default) and GLM 5.3 Flash, subject to server availability. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">What happens to the messages I send?<span>+</span></button>
         <div class="faq-a">Your messages are sent to an AI server to generate a reply, so do not send passwords, private keys, or other sensitive personal data. Devanoe does not ask for your name or email to use this chat.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">Why is there a daily message limit?<span>+</span></button>
@@ -559,10 +594,12 @@ function renderMarkdown(src){
   closeList();
   return out.join('');
 }
-function buildPayload(hist,mode,maxHist){
+var ALLOWED_MODELS=['deepseek-v4.1-flash','glm-5.3-flash'];
+function buildPayload(hist,mode,maxHist,model){
   var sys=(MODES[mode]||MODES.chat).system;
   var msgs=hist.slice(-maxHist).map(function(m){return {role:m.role,content:m.content}});
-  return {messages:[{role:'system',content:sys}].concat(msgs)};
+  return {model:ALLOWED_MODELS.indexOf(model)>=0?model:'deepseek-v4.1-flash',
+          messages:[{role:'system',content:sys}].concat(msgs)};
 }
 // __PURE_END__
 
@@ -735,7 +772,7 @@ function requestReply(){
   var typing=addTyping();
   fetch(PROXY_URL,{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(buildPayload(history,currentMode,MAX_HISTORY))
+    body:JSON.stringify(buildPayload(history,currentMode,MAX_HISTORY,document.getElementById('modelSelect').value))
   }).then(function(res){
     return res.json().catch(function(){return null}).then(function(data){
       return {ok:res.ok,status:res.status,data:data};
@@ -845,6 +882,20 @@ document.getElementById('historyBtn').addEventListener('click',function(){
   this.setAttribute('aria-expanded',open);
 });
 
+document.getElementById('templatesBtn').addEventListener('click',function(){
+  var panel=document.getElementById('templatePanel');
+  var open=panel.classList.toggle('open');
+  this.setAttribute('aria-expanded',open);
+});
+document.querySelectorAll('.template-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    inputEl.value=btn.getAttribute('data-template').slice(0,MAX_INPUT);
+    charEl.textContent=inputEl.value.length+' / '+MAX_INPUT;
+    document.getElementById('templatePanel').classList.remove('open');
+    inputEl.focus();
+    inputEl.setSelectionRange(inputEl.value.length,inputEl.value.length);
+  });
+});
 loadConversations();
 renderMessages();
 renderHistoryList();
