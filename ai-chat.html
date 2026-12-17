@@ -210,6 +210,47 @@ table.kurs tr:hover td{background:#FCFCFE}
 .chat-form textarea:focus{outline:2px solid #C4B5FD;border-color:var(--violet)}
 .chat-meta{display:flex;justify-content:space-between;gap:12px;padding:0 20px 14px;font-size:12.5px;color:var(--muted);background:var(--surface)}
 @media(max-width:560px){.msg{max-width:96%}.chat-log{min-height:300px;padding:16px 14px}.chips{padding:0 14px 14px}.chat-form{padding:14px}}
+
+.chat-body{display:flex;align-items:stretch}
+.history-panel{flex:0 0 230px;border-right:1px solid var(--line);background:#FBFCFE;padding:16px 12px;display:flex;flex-direction:column;gap:8px;max-height:760px}
+.history-panel h3{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding:0 6px}
+.history-list{display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.history-item{display:flex;gap:6px;align-items:center}
+.history-open{flex:1;text-align:left;border:1px solid transparent;background:none;padding:9px 10px;border-radius:10px;font:500 13.5px var(--font-body);color:var(--slate);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-open:hover{background:#EEF0F7}.history-item.active .history-open{background:#F5F1FF;color:var(--violet);border-color:#DDD6FE;font-weight:700}
+.history-del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px 6px;border-radius:8px}
+.history-del:hover{color:#B91C1C;background:#FEF2F2}
+.history-empty{font-size:13px;color:var(--muted);padding:6px}
+.chat-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.mode-bar{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 0;background:#FCFCFE}
+.mode-btn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 13.5px var(--font-body);cursor:pointer;color:var(--slate)}
+.mode-btn.active{background:var(--grad);color:#fff;border-color:transparent}
+.attach-bar{display:none;align-items:center;gap:10px;margin:12px 20px 0;padding:10px 14px;border:1px solid #DDD6FE;background:#F5F1FF;border-radius:12px;font-size:13.5px}
+.attach-bar.show{display:flex}.attach-bar .spacer{flex:1}
+.icon-btn{width:48px;height:48px;flex:0 0 48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;color:var(--slate)}
+.icon-btn:hover{border-color:var(--violet);color:var(--violet)}
+.msg-wrap{display:flex;flex-direction:column;gap:4px;max-width:88%}
+.msg-wrap.ai{align-self:flex-start}.msg-wrap.user{align-self:flex-end;align-items:flex-end}
+.msg-wrap .msg{max-width:100%}
+.msg-actions{display:flex;gap:6px;padding-left:44px}
+.msg-wrap.user .msg-actions{padding-left:0;padding-right:44px}
+.act-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font:600 12px var(--font-body);color:var(--muted);cursor:pointer}
+.act-btn:hover{color:var(--violet);border-color:var(--violet)}
+.bubble{white-space:normal}
+.bubble p{margin:0 0 8px}.bubble p:last-child{margin-bottom:0}
+.bubble ul,.bubble ol{margin:4px 0 8px 20px}
+.bubble h3,.bubble h4,.bubble h5{margin:10px 0 6px;font-size:16px}
+.bubble code{background:rgba(109,40,217,.1);padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+.msg.user .bubble code{background:rgba(255,255,255,.22)}
+.bubble pre{background:#0B1020;color:#E6E8F0;border-radius:12px;padding:14px;overflow-x:auto;margin:8px 0}
+.bubble pre code{background:none;padding:0;color:inherit;font-size:13px;white-space:pre}
+@media(max-width:760px){
+  .history-panel{position:absolute;z-index:20;left:0;top:0;bottom:0;width:260px;box-shadow:var(--shadow-lg);transform:translateX(-105%);transition:transform .2s ease}
+  .history-panel.open{transform:none}
+  .chat-panel{position:relative}
+  .mode-bar{padding:12px 14px 0}.attach-bar{margin:12px 14px 0}
+  .msg-wrap{max-width:96%}
+}
 </style>
 </head>
 <body>
@@ -255,9 +296,17 @@ table.kurs tr:hover td{background:#FCFCFE}
       </div>
       <div class="spacer"></div>
       <span class="counter" id="counter">20 messages left today</span>
+      <button class="btn btn-ghost btn-sm" id="historyBtn" type="button" aria-expanded="false">☰ History</button>
       <button class="btn btn-ghost btn-sm" id="newChatBtn" type="button">+ New chat</button>
     </div>
 
+    <div class="chat-body">
+    <aside class="history-panel" id="historyPanel" aria-label="Chat history">
+      <h3>History · Riwayat</h3>
+      <div class="history-list" id="historyList"></div>
+      <p class="history-empty">Saved on this device only. Tersimpan di perangkat ini saja.</p>
+    </aside>
+    <div class="chat-main">
     <div class="chat-log" id="chatLog" aria-live="polite"></div>
 
     <div class="chips" id="chips">
@@ -268,13 +317,27 @@ table.kurs tr:hover td{background:#FCFCFE}
       <button class="chip-prompt" type="button">Translate to Indonesian: "The early bird catches the worm"</button>
     </div>
 
+    <div class="mode-bar" id="modeBar" role="tablist" aria-label="Chat mode">
+      <button class="mode-btn active" type="button" data-mode="chat">💬 Chat</button>
+      <button class="mode-btn" type="button" data-mode="write">✍️ Tulis</button>
+      <button class="mode-btn" type="button" data-mode="summarize">📝 Ringkas</button>
+      <button class="mode-btn" type="button" data-mode="translate">🌐 Terjemah</button>
+      <button class="mode-btn" type="button" data-mode="code">💻 Kode</button>
+      <button class="mode-btn" type="button" data-mode="ideas">💡 Ide</button>
+    </div>
+    <div class="attach-bar" id="attachBar"><span>📎</span><span id="attachName"></span><span class="spacer"></span><button class="act-btn" id="attachRemove" type="button">Remove</button></div>
+
     <form class="chat-form" id="chatForm">
       <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Type your message… / Ketik pesanmu…" aria-label="Your message"></textarea>
+      <button class="icon-btn" id="attachBtn" type="button" title="Attach .txt/.md/.csv (max 100KB)" aria-label="Attach text file">📎</button>
+      <input type="file" id="fileInput" accept=".txt,.md,.csv,text/plain,text/markdown,text/csv" hidden>
       <button class="btn btn-primary" id="sendBtn" type="submit">Send</button>
     </form>
     <div class="chat-meta">
       <span>Enter to send · Shift+Enter for new line</span>
       <span id="charCount">0 / 1000</span>
+    </div>
+    </div>
     </div>
   </div>
 
@@ -397,23 +460,66 @@ document.querySelectorAll('.faq-q').forEach(function(q){
 });
 
 // ---------- Free AI Chat (DeepSeek V4.1 Flash via proxy) ----------
+// __PURE_START__
+var MODES={
+  chat:{placeholder:'Type your message… / Ketik pesanmu…',system:'You are a helpful AI assistant. Answer clearly and concisely in the same language as the user (English or Indonesian).'},
+  write:{placeholder:'What should I write? / Mau dituliskan apa?',system:'You are a writing assistant. Produce polished, ready-to-use writing in the language the user asks for (English or Indonesian). Keep it clear and well structured.'},
+  summarize:{placeholder:'Paste text to summarize… / Tempel teks untuk diringkas…',system:'You summarize text. Give a short summary plus the key points as a bullet list, in the same language as the input text.'},
+  translate:{placeholder:'Text to translate ID ↔ EN… / Teks untuk diterjemahkan…',system:'You are a translator between Indonesian and English. If the input is Indonesian, translate to English; if English, translate to Indonesian. Output only the translation unless asked otherwise.'},
+  code:{placeholder:'Describe the code you need… / Jelaskan kode yang dibutuhkan…',system:'You are a coding assistant. Provide correct, simple code in fenced code blocks with a brief explanation. Mention the language used.'},
+  ideas:{placeholder:'Brainstorm ideas about… / Cari ide tentang…',system:'You are a brainstorming partner. Give a varied list of practical, specific ideas, in the same language as the user.'}
+};
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function renderMarkdown(src){
+  var blocks=[];
+  var text=String(src).replace(/```[a-zA-Z0-9_-]*\n?([\s\S]*?)```/g,function(m,code){
+    blocks.push('<pre><code>'+escapeHtml(code.replace(/\n$/,''))+'</code></pre>');
+    return '\u0001'+(blocks.length-1)+'\u0001';
+  });
+  text=escapeHtml(text);
+  text=text.replace(/`([^`\n]+)`/g,'<code>$1</code>');
+  text=text.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  text=text.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  var lines=text.split('\n'),out=[],list=null;
+  function closeList(){if(list){out.push(list==='ul'?'</ul>':'</ol>');list=null}}
+  lines.forEach(function(line){
+    var h=line.match(/^(#{1,3})\s+(.*)$/);
+    var ul=line.match(/^\s*[-*]\s+(.*)$/);
+    var ol=line.match(/^\s*\d+[.)]\s+(.*)$/);
+    var ph=line.trim().match(/^\u0001(\d+)\u0001$/);
+    if(ph){closeList();out.push(blocks[+ph[1]]);return}
+    if(h){closeList();var lvl=h[1].length+2;out.push('<h'+lvl+'>'+h[2]+'</h'+lvl+'>');return}
+    if(ul){if(list!=='ul'){closeList();out.push('<ul>');list='ul'}out.push('<li>'+ul[1]+'</li>');return}
+    if(ol){if(list!=='ol'){closeList();out.push('<ol>');list='ol'}out.push('<li>'+ol[1]+'</li>');return}
+    closeList();
+    if(line.trim())out.push('<p>'+line+'</p>');
+  });
+  closeList();
+  return out.join('');
+}
+function buildPayload(hist,mode,maxHist){
+  var sys=(MODES[mode]||MODES.chat).system;
+  var msgs=hist.slice(-maxHist).map(function(m){return {role:m.role,content:m.content}});
+  return {messages:[{role:'system',content:sys}].concat(msgs)};
+}
+// __PURE_END__
+
 var logEl=document.getElementById('chatLog'),inputEl=document.getElementById('chatInput'),
     sendBtn=document.getElementById('sendBtn'),counterEl=document.getElementById('counter'),
-    charEl=document.getElementById('charCount'),chipsEl=document.getElementById('chips');
-var history=[]; // [{role:'user'|'assistant',content:'...'}]
-var busy=false;
+    charEl=document.getElementById('charCount'),chipsEl=document.getElementById('chips'),
+    historyListEl=document.getElementById('historyList'),historyPanel=document.getElementById('historyPanel'),
+    attachBar=document.getElementById('attachBar'),attachName=document.getElementById('attachName'),
+    fileInput=document.getElementById('fileInput');
+var history=[],conversations=[],activeId=null,currentMode='chat',attachment=null,busy=false;
+var CONV_KEY='devanoe-ai-conversations',MAX_CONV=20,MAX_ATTACH_CHARS=8000;
 
-function todayKey(){
-  var d=new Date();
-  return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function usedToday(){
-  try{
-    var raw=localStorage.getItem('devanoe-ai-chat');
-    if(!raw)return 0;
-    var data=JSON.parse(raw);
-    return data.date===todayKey()?(data.count||0):0;
-  }catch(e){return 0}
+  try{var raw=localStorage.getItem('devanoe-ai-chat');if(!raw)return 0;
+    var data=JSON.parse(raw);return data.date===todayKey()?(data.count||0):0}catch(e){return 0}
 }
 function setUsed(n){
   try{localStorage.setItem('devanoe-ai-chat',JSON.stringify({date:todayKey(),count:n}))}catch(e){}
@@ -425,17 +531,117 @@ function renderCounter(serverRemaining){
   counterEl.textContent=left+' message'+(left===1?'':'s')+' left today';
   sendBtn.disabled=busy||left<=0;
   if(left<=0)inputEl.placeholder='Daily limit reached — come back tomorrow / Batas harian habis, kembali besok ya';
+  else inputEl.placeholder=MODES[currentMode].placeholder;
 }
 
-function addMessage(role,text,isError){
+// ----- conversation storage -----
+function loadConversations(){
+  try{conversations=JSON.parse(localStorage.getItem(CONV_KEY)||'[]')}catch(e){conversations=[]}
+  if(!Array.isArray(conversations))conversations=[];
+}
+function saveConversations(){
+  conversations.sort(function(a,b){return b.updated-a.updated});
+  conversations=conversations.slice(0,MAX_CONV);
+  try{localStorage.setItem(CONV_KEY,JSON.stringify(conversations))}catch(e){}
+  renderHistoryList();
+}
+function persistActive(){
+  if(!history.length)return;
+  var first=history.filter(function(m){return m.role==='user'})[0];
+  var title=first?((first.display||first.content).slice(0,48)):'Chat';
+  var now=Date.now();
+  if(activeId){
+    var c=conversations.filter(function(x){return x.id===activeId})[0];
+    if(c){c.messages=history;c.title=title;c.updated=now}
+    else conversations.unshift({id:activeId,title:title,messages:history,updated:now});
+  }else{
+    activeId='c'+now;
+    conversations.unshift({id:activeId,title:title,messages:history,updated:now});
+  }
+  saveConversations();
+}
+function renderHistoryList(){
+  historyListEl.innerHTML='';
+  if(!conversations.length){
+    var e=document.createElement('p');e.className='history-empty';
+    e.textContent='No saved chats yet.';historyListEl.appendChild(e);return;
+  }
+  conversations.forEach(function(c){
+    var row=document.createElement('div');
+    row.className='history-item'+(c.id===activeId?' active':'');
+    var open=document.createElement('button');open.type='button';open.className='history-open';
+    open.textContent=c.title;open.title=c.title;
+    open.addEventListener('click',function(){openConversation(c.id)});
+    var del=document.createElement('button');del.type='button';del.className='history-del';
+    del.textContent='×';del.title='Delete chat';del.setAttribute('aria-label','Delete chat');
+    del.addEventListener('click',function(){
+      conversations=conversations.filter(function(x){return x.id!==c.id});
+      if(activeId===c.id){activeId=null;history=[];renderMessages()}
+      saveConversations();
+    });
+    row.appendChild(open);row.appendChild(del);historyListEl.appendChild(row);
+  });
+}
+function openConversation(id){
+  var c=conversations.filter(function(x){return x.id===id})[0];
+  if(!c||busy)return;
+  activeId=id;history=c.messages.slice();
+  chipsEl.style.display='none';
+  renderMessages();renderHistoryList();
+  historyPanel.classList.remove('open');
+}
+
+// ----- rendering -----
+function copyText(text,btn){
+  function done(){var o=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=o},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done();
+  }
+}
+function lastIndexOfRole(role){
+  for(var i=history.length-1;i>=0;i--)if(history[i].role===role)return i;
+  return -1;
+}
+function addMessage(role,text,isError,idx){
   var wrap=document.createElement('div');
-  wrap.className='msg '+(role==='user'?'user':'ai')+(isError?' error':'');
+  wrap.className='msg-wrap '+(role==='user'?'user':'ai');
+  var row=document.createElement('div');
+  row.className='msg '+(role==='user'?'user':'ai')+(isError?' error':'');
   var av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'You':'AI';
-  var bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;
-  wrap.appendChild(av);wrap.appendChild(bubble);
+  var bubble=document.createElement('div');bubble.className='bubble';
+  if(role==='user'||isError)bubble.textContent=text;
+  else bubble.innerHTML=renderMarkdown(text);
+  row.appendChild(av);row.appendChild(bubble);wrap.appendChild(row);
+  if(!isError&&typeof idx==='number'){
+    var actions=document.createElement('div');actions.className='msg-actions';
+    if(role==='assistant'){
+      var cp=document.createElement('button');cp.type='button';cp.className='act-btn';cp.textContent='Copy';
+      cp.addEventListener('click',function(){copyText(text,cp)});actions.appendChild(cp);
+      if(idx===lastIndexOfRole('assistant')&&!busy){
+        var rg=document.createElement('button');rg.type='button';rg.className='act-btn';rg.textContent='↻ Regenerate';
+        rg.addEventListener('click',regenerate);actions.appendChild(rg);
+      }
+    }else if(idx===lastIndexOfRole('user')&&!busy){
+      var ed=document.createElement('button');ed.type='button';ed.className='act-btn';ed.textContent='✎ Edit & resend';
+      ed.addEventListener('click',function(){editLastUser(idx)});actions.appendChild(ed);
+    }
+    if(actions.children.length)wrap.appendChild(actions);
+  }
   logEl.appendChild(wrap);
   logEl.scrollTop=logEl.scrollHeight;
   return wrap;
+}
+function greet(){
+  addMessage('assistant','Hi! I\'m DeepSeek V4.1 Flash, free to chat with — no sign-up needed. Pick a mode below, or just ask anything in English or Indonesian.\n\nHalo! Saya DeepSeek V4.1 Flash, gratis diajak chat tanpa daftar. Pilih mode di bawah, atau langsung tanya saja.');
+}
+function renderMessages(){
+  logEl.innerHTML='';
+  if(!history.length){greet();chipsEl.style.display='flex';return}
+  history.forEach(function(m,i){addMessage(m.role,m.display||m.content,false,i)});
 }
 function addTyping(){
   var wrap=document.createElement('div');wrap.className='msg ai';wrap.id='typingMsg';
@@ -446,27 +652,31 @@ function addTyping(){
   logEl.appendChild(wrap);logEl.scrollTop=logEl.scrollHeight;
   return wrap;
 }
-function greet(){
-  addMessage('assistant','Hi! I\'m DeepSeek V4.1 Flash, free to chat with — no sign-up needed. Ask me anything in English or Indonesian.\n\nHalo! Saya DeepSeek V4.1 Flash, gratis diajak chat tanpa daftar. Silakan tanya apa saja.');
+function editLastUser(idx){
+  var m=history[idx];if(!m||busy)return;
+  history=history.slice(0,idx);
+  inputEl.value=(m.display||m.content).slice(0,MAX_INPUT);
+  charEl.textContent=inputEl.value.length+' / '+MAX_INPUT;
+  renderMessages();persistActive();inputEl.focus();
+}
+function regenerate(){
+  if(busy||!history.length)return;
+  if(history[history.length-1].role==='assistant')history.pop();
+  if(!history.length||history[history.length-1].role!=='user')return;
+  renderMessages();
+  requestReply();
 }
 
-function send(text){
-  text=(text||'').trim().slice(0,MAX_INPUT);
-  if(!text||busy)return;
+function requestReply(){
   if(remainingLocal()<=0){
     addMessage('assistant','You have used all '+DAILY_LIMIT+' free messages for today. Come back tomorrow — the counter resets daily.\n\nBatas '+DAILY_LIMIT+' pesan gratis hari ini sudah habis. Kembali besok ya.',true);
     renderCounter();return;
   }
-  busy=true;renderCounter();
-  chipsEl.style.display='none';
-  addMessage('user',text);
-  history.push({role:'user',content:text});
+  busy=true;renderCounter();renderMessages();
   var typing=addTyping();
-  var payload={messages:history.slice(-MAX_HISTORY)};
   fetch(PROXY_URL,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(payload)
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(buildPayload(history,currentMode,MAX_HISTORY))
   }).then(function(res){
     return res.json().catch(function(){return null}).then(function(data){
       return {ok:res.ok,status:res.status,data:data};
@@ -474,24 +684,81 @@ function send(text){
   }).then(function(r){
     typing.remove();
     if(r.ok&&r.data&&typeof r.data.reply==='string'&&r.data.reply){
-      addMessage('assistant',r.data.reply);
       history.push({role:'assistant',content:r.data.reply});
       setUsed(usedToday()+1);
+      busy=false;renderMessages();persistActive();
       if(typeof r.data.remaining==='number')renderCounter(r.data.remaining);
     }else{
-      history.pop(); // failed turn does not count / tidak dihitung
+      busy=false;renderMessages();
       var msg=(r.data&&r.data.error)?r.data.error:'AI chat is being set up, please check back soon.';
       addMessage('assistant',msg,true);
+      persistActive();
     }
   }).catch(function(){
-    typing.remove();
-    history.pop();
+    typing.remove();busy=false;renderMessages();
     addMessage('assistant','AI chat is being set up, please check back soon.\n\nChat AI sedang disiapkan, coba lagi nanti ya.',true);
-  }).then(function(){
-    busy=false;renderCounter();inputEl.focus();
-  });
+    persistActive();
+  }).then(function(){busy=false;renderCounter();inputEl.focus()});
 }
 
+function send(text){
+  text=(text||'').trim().slice(0,MAX_INPUT);
+  if((!text&&!attachment)||busy)return;
+  if(remainingLocal()<=0){requestReply();return}
+  chipsEl.style.display='none';
+  var display=text||'(attached file)';
+  var content=text;
+  if(attachment){
+    display=(text?text+'\n':'')+'📎 '+attachment.name;
+    var body=attachment.text.slice(0,MAX_ATTACH_CHARS);
+    content=(text||'Please read the attached file and help me with it.')+
+      '\n\n[Attached file: '+attachment.name+']\n```\n'+body+'\n```'+
+      (attachment.text.length>MAX_ATTACH_CHARS?'\n[File truncated to first '+MAX_ATTACH_CHARS+' characters]':'');
+    clearAttachment();
+  }
+  history.push({role:'user',content:content,display:display});
+  persistActive();
+  requestReply();
+}
+
+// ----- modes -----
+document.querySelectorAll('.mode-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.mode-btn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    currentMode=btn.getAttribute('data-mode');
+    renderCounter();inputEl.focus();
+  });
+});
+
+// ----- attachment -----
+function clearAttachment(){
+  attachment=null;attachBar.classList.remove('show');fileInput.value='';
+}
+document.getElementById('attachBtn').addEventListener('click',function(){fileInput.click()});
+document.getElementById('attachRemove').addEventListener('click',clearAttachment);
+fileInput.addEventListener('change',function(){
+  var f=fileInput.files&&fileInput.files[0];
+  if(!f)return;
+  if(!/\.(txt|md|csv)$/i.test(f.name)){
+    addMessage('assistant','Only .txt, .md or .csv files can be attached. / Hanya file .txt, .md, atau .csv.',true);
+    fileInput.value='';return;
+  }
+  if(f.size>100*1024){
+    addMessage('assistant','That file is over 100KB. Please attach a smaller text file. / File melebihi 100KB.',true);
+    fileInput.value='';return;
+  }
+  var reader=new FileReader();
+  reader.onload=function(){
+    attachment={name:f.name,text:String(reader.result||'')};
+    attachName.textContent=f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB) — will be sent with your next message';
+    attachBar.classList.add('show');inputEl.focus();
+  };
+  reader.onerror=function(){addMessage('assistant','Could not read that file. / File tidak bisa dibaca.',true)};
+  reader.readAsText(f);
+});
+
+// ----- form / chips / history panel -----
 document.getElementById('chatForm').addEventListener('submit',function(e){
   e.preventDefault();
   var text=inputEl.value;inputEl.value='';charEl.textContent='0 / '+MAX_INPUT;
@@ -499,10 +766,7 @@ document.getElementById('chatForm').addEventListener('submit',function(e){
   send(text);
 });
 inputEl.addEventListener('keydown',function(e){
-  if(e.key==='Enter'&&!e.shiftKey){
-    e.preventDefault();
-    document.getElementById('chatForm').requestSubmit();
-  }
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('chatForm').requestSubmit()}
 });
 inputEl.addEventListener('input',function(){
   charEl.textContent=inputEl.value.length+' / '+MAX_INPUT;
@@ -513,10 +777,18 @@ document.querySelectorAll('.chip-prompt').forEach(function(chip){
   chip.addEventListener('click',function(){send(chip.textContent)});
 });
 document.getElementById('newChatBtn').addEventListener('click',function(){
-  history=[];logEl.innerHTML='';chipsEl.style.display='flex';greet();inputEl.focus();
+  if(busy)return;
+  activeId=null;history=[];clearAttachment();
+  renderMessages();renderHistoryList();inputEl.focus();
+});
+document.getElementById('historyBtn').addEventListener('click',function(){
+  var open=historyPanel.classList.toggle('open');
+  this.setAttribute('aria-expanded',open);
 });
 
-greet();
+loadConversations();
+renderMessages();
+renderHistoryList();
 renderCounter();
 </script>
 <script>try{var q=new URLSearchParams(location.search).get('q');if(q){var i=document.querySelector('textarea,input[type=text]');if(i){i.value=q;i.focus();}}}catch(e){}</script>
