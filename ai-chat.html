@@ -750,7 +750,7 @@ function addTyping(){
   var wrap=document.createElement('div');wrap.className='msg ai';wrap.id='typingMsg';
   var av=document.createElement('div');av.className='avatar';av.textContent='AI';
   var bubble=document.createElement('div');bubble.className='bubble';
-  bubble.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  bubble.innerHTML='<span class="typing"><i></i><i></i><i></i></span> <span style="color:var(--muted);font-size:13px">AI sedang berpikir… / thinking…</span>';
   wrap.appendChild(av);wrap.appendChild(bubble);
   logEl.appendChild(wrap);logEl.scrollTop=logEl.scrollHeight;
   return wrap;
