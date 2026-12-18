@@ -322,5 +322,22 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
   document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){go(c.getAttribute('data-q'));});});
 })();
 </script>
+<div id="followPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;align-items:center;justify-content:center;padding:20px">
+<div style="background:#141414;color:#fff;max-width:360px;width:100%;border-radius:20px;padding:28px;text-align:center;border:1px solid #2a2a2a;font-family:system-ui,sans-serif">
+<div style="font-size:34px">✦</div>
+<h2 style="margin:10px 0 6px;font-size:21px">Free AI, gratis setiap hari</h2>
+<p style="color:#bbb;font-size:14px;line-height:1.5;margin:0 0 18px">Follow <b style="color:#fff">@0xrivan</b> di X buat update tools gratis, airdrop, dan creator contest terbaru.</p>
+<a href="https://x.com/0xrivan" target="_blank" rel="noopener" style="display:block;background:#fff;color:#000;font-weight:700;padding:13px;border-radius:999px;text-decoration:none">Follow @0xrivan di X</a>
+<button id="followClose" style="margin-top:12px;background:none;border:none;color:#999;font-size:14px;cursor:pointer">Nanti saja, lanjut ke situs</button>
+</div></div>
+<script>
+(function(){try{if(localStorage.getItem('followPopupSeen'))return;}catch(e){}
+var p=document.getElementById('followPopup');
+setTimeout(function(){p.style.display='flex';},1200);
+function close(){p.style.display='none';try{localStorage.setItem('followPopupSeen','1');}catch(e){}}
+document.getElementById('followClose').onclick=close;
+p.addEventListener('click',function(e){if(e.target===p)close();});
+p.querySelector('a').addEventListener('click',close);})();
+</script>
 </body>
 </html>
