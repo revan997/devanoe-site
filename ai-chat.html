@@ -664,10 +664,10 @@ function setUsed(n){
 function remainingLocal(){return Math.max(0,DAILY_LIMIT-usedToday())}
 function renderCounter(serverRemaining){
   var left=(typeof serverRemaining==='number')?serverRemaining:remainingLocal();
-  counterEl.textContent=left+' message'+(left===1?'':'s')+' left today';
+  counterEl.textContent=left+((typeof LANG!=='undefined'&&LANG==='id')?' pesan tersisa hari ini':' message'+(left===1?'':'s')+' left today');
   sendBtn.disabled=busy||left<=0;
   if(left<=0)inputEl.placeholder='Daily limit reached — come back tomorrow / Batas harian habis, kembali besok ya';
-  else inputEl.placeholder=MODES[currentMode].placeholder;
+  else{var ph=MODES[currentMode].placeholder.split(' / ');inputEl.placeholder=(typeof LANG!=='undefined'&&LANG==='id'&&ph[1])?ph[1]:ph[0];}
 }
 
 // ----- conversation storage -----
@@ -771,8 +771,43 @@ function addMessage(role,text,isError,idx){
   logEl.scrollTop=logEl.scrollHeight;
   return wrap;
 }
+
+/* Language by visitor IP country: Indonesia -> Indonesian, else English */
+var LANG=(navigator.language||'').toLowerCase().indexOf('id')===0?'id':'en';
+function applyLang(){
+  var id=LANG==='id';
+  document.documentElement.lang=id?'id':'en';
+  var hero=document.querySelector('.tool-hero p');
+  if(hero)hero.innerHTML=id?'Chat AI <strong>gratis tanpa daftar</strong>. Tanya apa saja, menulis, menerjemahkan, dan cari ide.':'Chat with <strong>free AI</strong> — no sign-up, no account. Ask questions, write, translate, and brainstorm.';
+  var badges=document.querySelectorAll('.tool-hero .badge');
+  var btxt=id?['100% Gratis','Tanpa daftar','4 model AI gratis','Bahasa Indonesia']:['100% Free','No sign-up','4 free AI models','English'];
+  badges.forEach(function(b,i){if(btxt[i])b.textContent=btxt[i]});
+  var sub=document.querySelector('.chat-head .sub'); if(sub)sub.textContent=id?'Asisten AI gratis':'Free AI assistant';
+  var hb=document.getElementById('historyBtn'); if(hb)hb.textContent=id?'☰ Riwayat':'☰ History';
+  var tb=document.getElementById('templatesBtn'); if(tb)tb.textContent='✨ Template';
+  var nb=document.getElementById('newChatBtn'); if(nb)nb.textContent=id?'+ Chat baru':'+ New chat';
+  var chips=document.querySelectorAll('.chip-prompt');
+  var ctxt=id?['Jelaskan fotosintesis dengan bahasa sederhana','Buatkan contoh surat lamaran kerja singkat','Jelaskan cara kerja bunga majemuk dengan contoh','Buatkan caption Instagram untuk kedai kopi','Beri 5 ide bisnis modal kecil']:['Explain photosynthesis in simple words','Write a short product description for a coffee shop','Explain compound interest with an example','Give me 5 small business ideas','Write a professional email to reschedule a meeting'];
+  chips.forEach(function(c,i){if(ctxt[i])c.textContent=ctxt[i]});
+  var modes={chat:id?'💬 Chat':'💬 Chat',write:id?'✍️ Tulis':'✍️ Write',summarize:id?'📝 Ringkas':'📝 Summarize',translate:id?'🌐 Terjemah':'🌐 Translate',code:id?'💻 Kode':'💻 Code',ideas:id?'💡 Ide':'💡 Ideas',agent:'🤖 Agent'};
+  document.querySelectorAll('.mode-btn').forEach(function(b){if(modes[b.dataset.mode])b.textContent=modes[b.dataset.mode]});
+  var hint=document.querySelector('.composer-hint'); if(hint)hint.textContent=id?'Enter untuk kirim · Shift+Enter baris baru':'Enter to send · Shift+Enter new line';
+  var priv=document.querySelector('.privacy div');
+  if(priv)priv.innerHTML=id?'<strong>Privasi.</strong> Pesanmu dikirim ke server AI untuk diproses, jadi jangan kirim kata sandi atau data sensitif. Tanpa akun, nama, atau email.':'<strong>Privacy note.</strong> Your chat messages are sent to an AI server to generate replies, so please do not send passwords or sensitive data. No account, name, or email is required.';
+  if(typeof renderCounter==='function')renderCounter();
+  var inp=document.getElementById('chatInput');
+  if(inp&&inp.placeholder.indexOf(' / ')>=0){var parts=inp.placeholder.split(' / ');inp.placeholder=id?parts[1]:parts[0];}
+  var counter=document.getElementById('counter');
+  if(counter){var n=parseInt(counter.textContent)||100;counter.textContent=n+(id?' pesan tersisa hari ini':' messages left today');}
+}
+fetch('https://devanoe-ai.vano-hunter26.workers.dev/geo').then(function(r){return r.json()}).then(function(d){
+  LANG=(d&&d.country==='ID')?'id':'en'; applyLang();
+  var first=document.querySelector('#chatLog .msg.ai .bubble');
+  if(first&&chatHistory.length===0)first.textContent=LANG==='id'?'Halo! Saya asisten AI gratis, tanpa daftar. Tanya apa saja, atau pilih mode di bawah kolom chat.':'Hi! I am your free AI assistant, no sign-up needed. Ask anything, or pick a mode below the chat box.';
+}).catch(function(){applyLang()});
+applyLang();
 function greet(){
-  addMessage('assistant','Hi! I\'m GLM 5.3 Flash, free to chat with — no sign-up needed. Pick a mode below, or just ask anything in English or Indonesian.\n\nHalo! Saya GLM 5.3 Flash, gratis diajak chat tanpa daftar. Pilih mode di bawah, atau langsung tanya saja.');
+  addMessage('assistant',LANG==='id'?'Halo! Saya asisten AI gratis, tanpa daftar. Tanya apa saja, atau pilih mode di bawah kolom chat.':'Hi! I am your free AI assistant, no sign-up needed. Ask anything, or pick a mode below the chat box.');
 }
 function renderMessages(){
   logEl.innerHTML='';
