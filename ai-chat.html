@@ -977,5 +977,22 @@ renderHistoryList();
 renderCounter();
 </script>
 <script>try{var sp=new URLSearchParams(location.search);var sel=document.getElementById('modelSelect');var head=document.querySelector('.chat-head .model');function syncModel(){if(sel&&head&&sel.selectedIndex>=0)head.textContent=sel.options[sel.selectedIndex].text.split(' ·')[0];}if(sel){sel.addEventListener('change',syncModel);var mo=sp.get('model');var alias={'glm-5.3-flash':'glm','glm-5.3':'glm','kimi-k3.1-pro':'gemini','qwen3.8-flash-next':'minimax'};if(mo&&alias[mo])mo=alias[mo];if(mo){for(var k=0;k<sel.options.length;k++){if(sel.options[k].value===mo){sel.selectedIndex=k;break;}}}syncModel();}var md=sp.get('mode');if(md){var mb=document.querySelector('.mode-btn[data-mode="'+md+'"]');if(mb)mb.click();}var q=sp.get('q');if(q){var i=document.querySelector('textarea,input[type=text]');if(i){i.value=q;i.focus();}}}catch(e){}</script>
+<div id="followPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;align-items:center;justify-content:center;padding:20px">
+<div style="background:#141414;color:#fff;max-width:360px;width:100%;border-radius:20px;padding:28px;text-align:center;border:1px solid #2a2a2a;font-family:system-ui,sans-serif">
+<div style="font-size:34px">✦</div>
+<h2 style="margin:10px 0 6px;font-size:21px">Free AI, gratis setiap hari</h2>
+<p style="color:#bbb;font-size:14px;line-height:1.5;margin:0 0 18px">Follow <b style="color:#fff">@0xrivan</b> di X buat update tools gratis, airdrop, dan creator contest terbaru.</p>
+<a href="https://x.com/0xrivan" target="_blank" rel="noopener" style="display:block;background:#fff;color:#000;font-weight:700;padding:13px;border-radius:999px;text-decoration:none">Follow @0xrivan di X</a>
+<button id="followClose" style="margin-top:12px;background:none;border:none;color:#999;font-size:14px;cursor:pointer">Nanti saja, lanjut ke situs</button>
+</div></div>
+<script>
+(function(){try{if(localStorage.getItem('followPopupSeen'))return;}catch(e){}
+var p=document.getElementById('followPopup');
+setTimeout(function(){p.style.display='flex';},1200);
+function close(){p.style.display='none';try{localStorage.setItem('followPopupSeen','1');}catch(e){}}
+document.getElementById('followClose').onclick=close;
+p.addEventListener('click',function(e){if(e.target===p)close();});
+p.querySelector('a').addEventListener('click',close);})();
+</script>
 </body>
 </html>
