@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this AI chat really free and do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 50 messages per visitor, enforced by the server."}}, {"@type": "Question", "name": "Which AI model powers this chat?", "acceptedAnswer": {"@type": "Answer", "text": "This chat offers GLM 5.3 Flash (default, reasoning), Gemini 3.5 Flash (all-round), MiniMax M3.1 Flash (creative) and Nemotron VL (analysis) via free providers, subject to server availability; if one provider is busy it automatically falls back to another. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian."}}, {"@type": "Question", "name": "What happens to the messages I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your messages are sent to an AI server to generate a reply, so do not send passwords, private keys, or other sensitive personal data. This site does not ask for your name or email to use this chat."}}, {"@type": "Question", "name": "Why is there a daily message limit?", "acceptedAnswer": {"@type": "Answer", "text": "Running an AI model costs money per message. The daily limit keeps the chat free for everyone and prevents abuse. The counter above the chat shows how many messages you have left today."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this AI chat really free and do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 100 messages per visitor, enforced by the server."}}, {"@type": "Question", "name": "Which AI model powers this chat?", "acceptedAnswer": {"@type": "Answer", "text": "This chat offers GLM 5.3 Flash (default, reasoning), Gemini 3.5 Flash (all-round), MiniMax M3.1 Flash (creative) and Nemotron VL (analysis) via free providers, subject to server availability; if one provider is busy it automatically falls back to another. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian."}}, {"@type": "Question", "name": "What happens to the messages I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your messages are sent to an AI server to generate a reply, so do not send passwords, private keys, or other sensitive personal data. This site does not ask for your name or email to use this chat."}}, {"@type": "Question", "name": "Why is there a daily message limit?", "acceptedAnswer": {"@type": "Answer", "text": "Running an AI model costs money per message. The daily limit keeps the chat free for everyone and prevents abuse. The counter above the chat shows how many messages you have left today."}}]}
 </script>
 <style>
 :root{
@@ -388,7 +388,7 @@ body{background:radial-gradient(900px 420px at 50% -140px,rgba(80,110,255,.14),t
         <option value="nemotron">Nemotron VL · analisis</option>
       </select>
       <span class="model-note">tersedia sesuai server</span>
-      <span class="counter" id="counter">50 messages left today</span>
+      <span class="counter" id="counter">100 messages left today</span>
       <button class="btn btn-ghost btn-sm" id="historyBtn" type="button" aria-expanded="false">☰ History</button>
       <button class="btn btn-ghost btn-sm" id="templatesBtn" type="button" aria-expanded="false">✨ Templates</button>
       <button class="btn btn-ghost btn-sm" id="newChatBtn" type="button">+ New chat</button>
@@ -475,7 +475,7 @@ body{background:radial-gradient(900px 420px at 50% -140px,rgba(80,110,255,.14),t
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Type your question</h3><p>Ask anything in English or Indonesian — homework, writing, translation, ideas.</p></div>
       <div class="step"><div class="num">2</div><h3>Get an AI reply</h3><p>GLM 5.3 Flash answers in a few seconds. Ask follow-ups to dig deeper.</p></div>
-      <div class="step"><div class="num">3</div><h3>Come back tomorrow</h3><p>You get 50 free messages a day. The counter resets daily, no account needed.</p></div>
+      <div class="step"><div class="num">3</div><h3>Come back tomorrow</h3><p>You get 100 free messages a day. The counter resets daily, no account needed.</p></div>
     </div>
   </div>
 </section>
@@ -488,7 +488,7 @@ body{background:radial-gradient(900px 420px at 50% -140px,rgba(80,110,255,.14),t
     </div>
     <div class="faq">
       <div class="faq-item"><button class="faq-q" type="button">Is this AI chat really free and do I need an account?<span>+</span></button>
-        <div class="faq-a">Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 50 messages per visitor, enforced by the server.</div></div>
+        <div class="faq-a">Yes, it is free and there is no sign-up or login. To keep it free for everyone there is a daily limit of 100 messages per visitor, enforced by the server.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">Which AI model powers this chat?<span>+</span></button>
         <div class="faq-a">This chat offers GLM 5.3 Flash (default, reasoning), Gemini 3.5 Flash (all-round), MiniMax M3.1 Flash (creative) and Nemotron VL (analysis) via free providers, subject to server availability; if one provider is busy it automatically falls back to another. It can answer questions, help write and translate text, explain topics, and brainstorm ideas in English and Indonesian.</div></div>
       <div class="faq-item"><button class="faq-q" type="button">What happens to the messages I send?<span>+</span></button>
@@ -558,7 +558,7 @@ body{background:radial-gradient(900px 420px at 50% -140px,rgba(80,110,255,.14),t
 <script>
 // ====== CONFIG: set this to the deployed Cloudflare Worker URL ======
 const PROXY_URL = "https://devanoe-ai.vano-hunter26.workers.dev/chat";
-const DAILY_LIMIT = 50;
+const DAILY_LIMIT = 100;
 const MAX_INPUT = 1000;
 const MAX_HISTORY = 10;
 
